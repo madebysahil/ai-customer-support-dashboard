@@ -54,7 +54,7 @@ export function ChatContextPanel({ chatId }: { chatId: string | null }) {
           {/* Profile Header */}
           <div className="flex flex-col items-center text-center space-y-2 pb-4 border-b">
             <div className="h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-2xl shadow-inner">
-              {customer.displayName?.charAt(0) || customer.email.charAt(0)}
+              {(customer.displayName || customer.email || '?').charAt(0).toUpperCase()}
             </div>
             <div>
               <h4 className="font-bold text-base">{customer.displayName || 'Unknown'}</h4>

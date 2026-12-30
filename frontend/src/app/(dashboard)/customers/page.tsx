@@ -44,8 +44,8 @@ export default function CustomersPage() {
           <h1 className="text-xl font-semibold text-foreground">Customers</h1>
           <p className="text-sm text-foreground-muted">Manage and view your active customers.</p>
         </div>
-        <div className="flex items-center gap-3 w-full md:w-auto">
-          <div className="relative w-full md:w-64">
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full md:w-auto">
+          <div className="relative flex-1 min-w-[160px] sm:flex-none sm:w-64">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-foreground-muted" />
             <Input 
               placeholder="Search customers..." 
@@ -54,10 +54,10 @@ export default function CustomersPage() {
               onChange={(e) => { setSearch(e.target.value); setPage(1); }}
             />
           </div>
-          <Button variant="outline" className="border-border-subtle bg-surface text-foreground hover:bg-background shrink-0">
+          <Button variant="outline" className="min-h-[40px] min-w-[40px] border-border-subtle bg-surface text-foreground hover:bg-background shrink-0">
             <Filter className="h-4 w-4" />
           </Button>
-          <Button className="shrink-0">
+          <Button className="min-h-[40px] shrink-0">
             <Plus className="mr-2 h-4 w-4" /> Add Customer
           </Button>
         </div>
@@ -113,7 +113,7 @@ export default function CustomersPage() {
                   <TableCell className="text-right">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" className="h-8 w-8 p-0 text-foreground-muted hover:text-foreground">
+                        <Button variant="ghost" className="min-h-[36px] min-w-[36px] md:min-h-0 md:min-w-0 h-9 w-9 md:h-8 md:w-8 p-0 text-foreground-muted hover:text-foreground">
                           <span className="sr-only">Open menu</span>
                           <MoreHorizontal className="h-4 w-4" />
                         </Button>

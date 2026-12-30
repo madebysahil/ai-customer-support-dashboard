@@ -90,9 +90,9 @@ export function CommandHeader() {
                 <span className="sr-only">Toggle menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="w-72 p-0 border-r-0">
-              <div className="flex h-full flex-col py-6 overflow-y-auto">
-                <SidebarNav />
+            <SheetContent side="left" className="w-[260px] max-w-[85vw] p-0 border-r-0">
+              <div className="flex h-full flex-col overflow-y-auto">
+                <SidebarNav inDrawer />
               </div>
             </SheetContent>
           </Sheet>

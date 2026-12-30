@@ -23,9 +23,11 @@ import { Button } from "@/components/ui/button"
 import { KovaLogo } from "@/components/ui/KovaLogo"
 import { useAuth } from "@/contexts/AuthContext"
 
-interface SidebarNavProps extends React.HTMLAttributes<HTMLElement> {}
+interface SidebarNavProps extends React.HTMLAttributes<HTMLElement> {
+  inDrawer?: boolean
+}
 
-export function SidebarNav({ className, ...props }: SidebarNavProps) {
+export function SidebarNav({ className, inDrawer = false, ...props }: SidebarNavProps) {
   const pathname = usePathname()
   const { user } = useAuth()
   const [isCollapsed, setIsCollapsed] = React.useState(false)
@@ -75,29 +77,30 @@ export function SidebarNav({ className, ...props }: SidebarNavProps) {
   ]
 
   const NavGroup = ({ title, items }: { title?: string, items: any[] }) => (
-    <div className="mb-4">
+    <div className={inDrawer ? "mb-2.5" : "mb-4"}>
       {title && !isCollapsed && (
-        <h4 className="mb-2 px-6 text-[11px] font-semibold tracking-wider text-foreground-muted uppercase">
+        <h4 className={cn("px-6 text-[11px] font-semibold tracking-wider text-foreground-muted uppercase", inDrawer ? "mb-1" : "mb-2")}>
           {title}
         </h4>
       )}
-      <div className="space-y-1">
+      <div className={inDrawer ? "space-y-0.5" : "space-y-1"}>
         {items.map((item) => {
           const isActive = pathname === item.href || (item.href !== '/dashboard' && pathname.startsWith(item.href));
           return (
             <Link key={item.href} href={item.href} className="block group">
               <span
                 className={cn(
-                  "relative flex items-center rounded-md px-3 py-2 mx-3 text-sm font-medium transition-colors duration-150 ease-out",
+                  "relative flex items-center rounded-md px-3 mx-3 text-sm font-medium transition-colors duration-150 ease-out",
+                  inDrawer ? "py-1.5" : "py-2",
                   isActive
                     ? "bg-primary/10 text-primary"
                     : "text-foreground-muted hover:bg-background hover:text-foreground",
-                  isCollapsed && "justify-center"
+                  isCollapsed && !inDrawer && "justify-center"
                 )}
-                title={isCollapsed ? item.title : undefined}
+                title={isCollapsed && !inDrawer ? item.title : undefined}
               >
-                <item.icon className={cn("h-[18px] w-[18px] shrink-0", !isCollapsed && "mr-3", isActive ? "text-primary" : "text-foreground-muted")} />
-                {!isCollapsed && <span className="truncate">{item.title}</span>}
+                <item.icon className={cn("h-[18px] w-[18px] shrink-0", !(isCollapsed && !inDrawer) && "mr-3", isActive ? "text-primary" : "text-foreground-muted")} />
+                {!(isCollapsed && !inDrawer) && <span className="truncate">{item.title}</span>}
               </span>
             </Link>
           )
@@ -109,24 +112,26 @@ export function SidebarNav({ className, ...props }: SidebarNavProps) {
   // Prevent layout shift by rendering a placeholder matching default state before hydration
   if (!mounted) {
     return (
-      <nav className={cn("flex flex-col h-full border-r bg-surface w-[240px]", className)} {...props}>
-        <div className="mb-6 mt-4 px-6 flex items-center gap-3 h-8">
+      <nav className={cn("flex flex-col h-full bg-surface", inDrawer ? "w-full border-r-0" : "border-r w-[240px]", className)} {...props}>
+        <div className={cn("px-6 flex items-center gap-3 h-8", inDrawer ? "mt-3 mb-3" : "mb-6 mt-4")}>
           <KovaLogo size={24} />
         </div>
       </nav>
     )
   }
 
+  const collapsed = isCollapsed && !inDrawer
+
   return (
-    <nav className={cn("flex flex-col h-full border-r bg-surface transition-all duration-300", isCollapsed ? "w-[80px]" : "w-[240px]", className)} {...props}>
-      <div className="mb-6 mt-4 px-5 flex items-center justify-between h-8">
-        <div className={cn("flex items-center gap-3 overflow-hidden", isCollapsed && "justify-center w-full")}>
+    <nav className={cn("flex flex-col h-full bg-surface transition-all duration-300", inDrawer ? "w-full border-r-0" : cn("border-r", collapsed ? "w-[80px]" : "w-[240px]"), className)} {...props}>
+      <div className={cn("px-5 flex items-center justify-between h-8 shrink-0", inDrawer ? "mt-3 mb-3 pr-12" : "mb-6 mt-4")}>
+        <div className={cn("flex items-center gap-3 overflow-hidden", collapsed && "justify-center w-full")}>
           <KovaLogo size={24} />
-          {!isCollapsed && <h2 className="text-base font-semibold tracking-tight text-foreground truncate">Kova</h2>}
+          {!collapsed && <h2 className="text-base font-semibold tracking-tight text-foreground truncate">Kova</h2>}
         </div>
       </div>
       
-      <div className="flex-1 overflow-y-auto overflow-x-hidden">
+      <div className="flex-1 overflow-y-auto overflow-x-hidden min-h-0">
         <NavGroup items={topItems} />
         <NavGroup title="Conversations" items={conversationsItems} />
         <NavGroup title="Support" items={supportItems} />
@@ -134,13 +139,15 @@ export function SidebarNav({ className, ...props }: SidebarNavProps) {
         {isAdmin && <NavGroup title="Admin" items={adminItems} />}
       </div>
 
-      <div className="mt-auto pt-4 pb-4">
+      <div className={cn("mt-auto border-t border-border-subtle/50", inDrawer ? "pt-2 pb-3" : "pt-4 pb-4 border-t-0")}>
         <NavGroup items={bottomItems} />
-        <div className={cn("px-4 mt-2 flex", isCollapsed ? "justify-center" : "justify-end")}>
-          <Button variant="ghost" size="icon" onClick={toggleCollapse} className="h-8 w-8 text-foreground-muted">
-            {isCollapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
-          </Button>
-        </div>
+        {!inDrawer && (
+          <div className={cn("px-4 mt-2 flex", collapsed ? "justify-center" : "justify-end")}>
+            <Button variant="ghost" size="icon" onClick={toggleCollapse} className="h-8 w-8 text-foreground-muted">
+              {collapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
+            </Button>
+          </div>
+        )}
       </div>
     </nav>
   )

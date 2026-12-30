@@ -72,13 +72,13 @@ export default function SettingsPage() {
 
       <div className="flex flex-col md:flex-row gap-8 items-start">
         <Tabs value={activeTab} onValueChange={setActiveTab} orientation="vertical" className="w-full flex flex-col md:flex-row gap-8">
-          <TabsList className="flex flex-col h-auto w-full md:w-56 bg-transparent p-0 space-y-1 shrink-0">
-            <TabsTrigger value="general" className="w-full justify-start px-3 py-2 text-sm text-left font-normal data-[state=active]:bg-surface data-[state=active]:font-medium data-[state=active]:text-foreground text-foreground-muted hover:text-foreground rounded-md transition-colors"><SettingsIcon className="mr-2 h-4 w-4" />General</TabsTrigger>
-            <TabsTrigger value="appearance" className="w-full justify-start px-3 py-2 text-sm text-left font-normal data-[state=active]:bg-surface data-[state=active]:font-medium data-[state=active]:text-foreground text-foreground-muted hover:text-foreground rounded-md transition-colors"><Palette className="mr-2 h-4 w-4" />Appearance</TabsTrigger>
-            <TabsTrigger value="notifications" className="w-full justify-start px-3 py-2 text-sm text-left font-normal data-[state=active]:bg-surface data-[state=active]:font-medium data-[state=active]:text-foreground text-foreground-muted hover:text-foreground rounded-md transition-colors"><Bell className="mr-2 h-4 w-4" />Notifications</TabsTrigger>
-            <TabsTrigger value="ai" className="w-full justify-start px-3 py-2 text-sm text-left font-normal data-[state=active]:bg-surface data-[state=active]:font-medium data-[state=active]:text-foreground text-foreground-muted hover:text-foreground rounded-md transition-colors"><Sparkles className="mr-2 h-4 w-4" />AI Preferences</TabsTrigger>
-            <TabsTrigger value="security" className="w-full justify-start px-3 py-2 text-sm text-left font-normal data-[state=active]:bg-surface data-[state=active]:font-medium data-[state=active]:text-foreground text-foreground-muted hover:text-foreground rounded-md transition-colors"><Shield className="mr-2 h-4 w-4" />Security</TabsTrigger>
-            <TabsTrigger value="workspace" className="w-full justify-start px-3 py-2 text-sm text-left font-normal data-[state=active]:bg-surface data-[state=active]:font-medium data-[state=active]:text-foreground text-foreground-muted hover:text-foreground rounded-md transition-colors"><Building className="mr-2 h-4 w-4" />Workspace</TabsTrigger>
+          <TabsList className="flex flex-row justify-start overflow-x-auto no-scrollbar w-full gap-1 pb-1 h-auto bg-transparent p-0 shrink-0 md:flex-col md:overflow-visible md:w-56 md:gap-0 md:space-y-1 md:pb-0">
+            <TabsTrigger value="general" className="shrink-0 w-auto md:w-full min-h-[36px] md:min-h-0 justify-start px-3 py-2 text-sm text-left whitespace-nowrap font-normal data-[state=active]:bg-surface data-[state=active]:font-medium data-[state=active]:text-foreground text-foreground-muted hover:text-foreground rounded-md transition-colors"><SettingsIcon className="mr-2 h-4 w-4 shrink-0" />General</TabsTrigger>
+            <TabsTrigger value="appearance" className="shrink-0 w-auto md:w-full min-h-[36px] md:min-h-0 justify-start px-3 py-2 text-sm text-left whitespace-nowrap font-normal data-[state=active]:bg-surface data-[state=active]:font-medium data-[state=active]:text-foreground text-foreground-muted hover:text-foreground rounded-md transition-colors"><Palette className="mr-2 h-4 w-4 shrink-0" />Appearance</TabsTrigger>
+            <TabsTrigger value="notifications" className="shrink-0 w-auto md:w-full min-h-[36px] md:min-h-0 justify-start px-3 py-2 text-sm text-left whitespace-nowrap font-normal data-[state=active]:bg-surface data-[state=active]:font-medium data-[state=active]:text-foreground text-foreground-muted hover:text-foreground rounded-md transition-colors"><Bell className="mr-2 h-4 w-4 shrink-0" />Notifications</TabsTrigger>
+            <TabsTrigger value="ai" className="shrink-0 w-auto md:w-full min-h-[36px] md:min-h-0 justify-start px-3 py-2 text-sm text-left whitespace-nowrap font-normal data-[state=active]:bg-surface data-[state=active]:font-medium data-[state=active]:text-foreground text-foreground-muted hover:text-foreground rounded-md transition-colors"><Sparkles className="mr-2 h-4 w-4 shrink-0" />AI Preferences</TabsTrigger>
+            <TabsTrigger value="security" className="shrink-0 w-auto md:w-full min-h-[36px] md:min-h-0 justify-start px-3 py-2 text-sm text-left whitespace-nowrap font-normal data-[state=active]:bg-surface data-[state=active]:font-medium data-[state=active]:text-foreground text-foreground-muted hover:text-foreground rounded-md transition-colors"><Shield className="mr-2 h-4 w-4 shrink-0" />Security</TabsTrigger>
+            <TabsTrigger value="workspace" className="shrink-0 w-auto md:w-full min-h-[36px] md:min-h-0 justify-start px-3 py-2 text-sm text-left whitespace-nowrap font-normal data-[state=active]:bg-surface data-[state=active]:font-medium data-[state=active]:text-foreground text-foreground-muted hover:text-foreground rounded-md transition-colors"><Building className="mr-2 h-4 w-4 shrink-0" />Workspace</TabsTrigger>
           </TabsList>
 
           <div className="flex-1 w-full max-w-3xl">
@@ -95,7 +95,7 @@ export default function SettingsPage() {
                         readOnly={!isAdmin}
                         className="max-w-md" 
                       />
-                      {isAdmin && <Button variant="outline" size="icon" aria-label="Save default timezone" onClick={() => handleSave('general.timezone', localSettings['general.timezone'])} disabled={updateMutation.isPending}><Save className="h-4 w-4" /></Button>}
+                      {isAdmin && <Button variant="outline" size="icon" className="shrink-0 h-10 w-10" aria-label="Save default timezone" onClick={() => handleSave('general.timezone', localSettings['general.timezone'])} disabled={updateMutation.isPending}><Save className="h-4 w-4" /></Button>}
                     </div>
                   </div>
                   <div className="space-y-2">
@@ -107,7 +107,7 @@ export default function SettingsPage() {
                         readOnly={!isAdmin}
                         className="max-w-md" 
                       />
-                      {isAdmin && <Button variant="outline" size="icon" aria-label="Save language" onClick={() => handleSave('general.language', localSettings['general.language'])} disabled={updateMutation.isPending}><Save className="h-4 w-4" /></Button>}
+                      {isAdmin && <Button variant="outline" size="icon" className="shrink-0 h-10 w-10" aria-label="Save language" onClick={() => handleSave('general.language', localSettings['general.language'])} disabled={updateMutation.isPending}><Save className="h-4 w-4" /></Button>}
                     </div>
                   </div>
                 </div>
@@ -176,7 +176,7 @@ export default function SettingsPage() {
                         readOnly={!isAdmin}
                         className="max-w-xs" 
                       />
-                      {isAdmin && <Button variant="outline" size="icon" aria-label="Save AI confidence threshold" onClick={() => handleSave('ai.confidence_threshold', localSettings['ai.confidence_threshold'] ?? confidenceThresholdPercent)} disabled={updateMutation.isPending}><Save className="h-4 w-4" /></Button>}
+                      {isAdmin && <Button variant="outline" size="icon" className="shrink-0 h-10 w-10" aria-label="Save AI confidence threshold" onClick={() => handleSave('ai.confidence_threshold', localSettings['ai.confidence_threshold'] ?? confidenceThresholdPercent)} disabled={updateMutation.isPending}><Save className="h-4 w-4" /></Button>}
                     </div>
                     <p className="text-xs text-foreground-subtle">If AI confidence is below this threshold, it will escalate to a human agent.</p>
                   </div>

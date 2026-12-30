@@ -63,9 +63,9 @@ export const ChatMessageItem = React.memo(function ChatMessageItem({
         </div>
       )}
 
-      <div className={`max-w-[85%] md:max-w-[75%] flex flex-col ${isMe ? "items-end" : "items-start"}`}>
+      <div className={`max-w-[85%] md:max-w-[75%] min-w-0 flex flex-col ${isMe ? "items-end" : "items-start"}`}>
         <div
-          className={`rounded-md px-3 py-2 relative ${
+          className={`max-w-full min-w-0 rounded-md px-3 py-2 relative ${
             isMe
               ? isFailed
                 ? "bg-critical/10 border-critical/20 text-critical border"
@@ -75,7 +75,7 @@ export const ChatMessageItem = React.memo(function ChatMessageItem({
               : "bg-surface text-foreground border border-border-subtle"
           }`}
         >
-          <div className={`text-[13px] leading-relaxed break-words ${isMe ? "text-primary-foreground" : "text-foreground"}`}>
+          <div className={`text-[13px] leading-relaxed min-w-0 [overflow-wrap:anywhere] break-words ${isMe ? "text-primary-foreground" : "text-foreground"}`}>
             <MarkdownRenderer content={msg.content} />
           </div>
 

@@ -224,7 +224,7 @@ function BadgeButton({ children, onClick }: { children: React.ReactNode, onClick
   return (
     <button 
       onClick={onClick}
-      className="px-3 py-1.5 bg-muted/50 hover:bg-primary/10 hover:text-primary text-muted-foreground border rounded-full text-xs transition-colors"
+      className="min-h-[36px] md:min-h-0 px-3.5 py-2 md:px-3 md:py-1.5 bg-muted/50 hover:bg-primary/10 hover:text-primary text-muted-foreground border rounded-full text-xs transition-colors"
     >
       {children}
     </button>

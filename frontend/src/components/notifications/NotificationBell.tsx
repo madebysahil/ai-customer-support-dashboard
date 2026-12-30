@@ -50,14 +50,14 @@ export function NotificationBell({ className }: NotificationBellProps = {}) {
         >
           <Bell className="h-4 w-4" />
           {count > 0 && (
-            <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full border-2 border-surface bg-critical px-1 text-[10px] font-semibold leading-none text-white tabular-nums">
+            <span className="absolute right-0.5 top-0.5 md:-right-1 md:-top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full border-2 border-surface bg-critical px-1 text-[10px] font-semibold leading-none text-white tabular-nums">
               {count > 99 ? "99+" : count}
             </span>
           )}
           <span className="sr-only">Notifications ({count} unread)</span>
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-80 p-0" align="end">
+      <PopoverContent className="w-80 max-w-[calc(100vw-1rem)] p-0" align="end">
         <div className="flex items-center justify-between px-4 py-3 border-b border-border">
           <h4 className="font-semibold text-sm text-foreground">Notifications</h4>
           {count > 0 && <span className="text-xs text-foreground-muted tabular-nums">{count} unread</span>}

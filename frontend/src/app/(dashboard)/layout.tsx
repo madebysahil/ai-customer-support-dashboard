@@ -11,7 +11,7 @@ export default function DashboardLayout({
 }) {
   return (
     <RequireAuth>
-      <div className="flex min-h-screen md:h-screen md:overflow-hidden w-full bg-background-subtle">
+      <div className="flex h-dvh overflow-hidden w-full bg-background-subtle">
         <div className="hidden md:block z-10 shrink-0">
           <SidebarNav />
         </div>

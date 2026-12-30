@@ -91,15 +91,15 @@ export default function DashboardPage() {
       </div>
 
       {/* Two Column Layout for Main Content */}
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         {/* Left Column: Priority Queue */}
-        <Card className="self-start">
-          <CardHeader className="flex flex-row items-center justify-between">
-            <div>
+        <Card className="self-start min-w-0">
+          <CardHeader className="flex flex-row items-center justify-between gap-3">
+            <div className="min-w-0">
               <CardTitle>Priority Queue</CardTitle>
               <CardDescription>Items requiring immediate attention</CardDescription>
             </div>
-            <Button variant="ghost" size="sm" className="text-primary -mr-3" onClick={() => router.push('/tickets')}>
+            <Button variant="ghost" size="sm" className="text-primary -mr-3 shrink-0" onClick={() => router.push('/tickets')}>
               View all <ChevronRight className="ml-1 h-4 w-4" />
             </Button>
           </CardHeader>

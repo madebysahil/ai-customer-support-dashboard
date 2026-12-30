@@ -20,16 +20,16 @@ export default function AnalyticsDashboardPage() {
           <h1 className="text-xl font-semibold text-foreground">Analytics Overview</h1>
           <p className="text-sm text-foreground-muted">Real-time operational observability across the platform.</p>
         </div>
-        <div className="flex bg-background-subtle p-0.5 rounded-md border border-border-subtle shrink-0">
+        <div className="flex self-start sm:self-auto bg-background-subtle p-0.5 rounded-md border border-border-subtle shrink-0">
            <button 
              onClick={() => setDaysRange(7)} 
-             className={`px-4 py-1.5 text-xs font-medium rounded-[4px] transition-colors ${daysRange === 7 ? 'bg-surface shadow-sm text-foreground' : 'text-foreground-muted hover:text-foreground'}`}
+             className={`min-h-[36px] md:min-h-0 px-4 py-1.5 text-xs font-medium rounded-[4px] transition-colors ${daysRange === 7 ? 'bg-surface shadow-sm text-foreground' : 'text-foreground-muted hover:text-foreground'}`}
            >
              7D
            </button>
            <button 
              onClick={() => setDaysRange(30)} 
-             className={`px-4 py-1.5 text-xs font-medium rounded-[4px] transition-colors ${daysRange === 30 ? 'bg-surface shadow-sm text-foreground' : 'text-foreground-muted hover:text-foreground'}`}
+             className={`min-h-[36px] md:min-h-0 px-4 py-1.5 text-xs font-medium rounded-[4px] transition-colors ${daysRange === 30 ? 'bg-surface shadow-sm text-foreground' : 'text-foreground-muted hover:text-foreground'}`}
            >
              30D
            </button>

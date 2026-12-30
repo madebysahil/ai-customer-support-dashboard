@@ -171,6 +171,13 @@
   .mb-safe {
     margin-bottom: env(safe-area-inset-bottom, 0px);
   }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

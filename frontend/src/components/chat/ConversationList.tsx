@@ -165,13 +165,13 @@ export function ConversationList({ activeChatId, onSelect }: { activeChatId: str
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-3 py-1 rounded-md text-xs font-medium whitespace-nowrap transition-colors ${
+              className={`shrink-0 min-h-[36px] min-w-[40px] md:min-h-0 md:min-w-0 px-3 py-1.5 md:py-1 rounded-md text-xs font-medium whitespace-nowrap transition-colors ${
                 activeTab === tab 
                   ? 'bg-primary/10 text-primary' 
                   : 'bg-transparent hover:bg-surface text-foreground-muted'
               }`}
             >
-              {tab.charAt(0).toUpperCase() + tab.slice(1)}
+              {tab === 'ai' ? 'AI' : tab.charAt(0).toUpperCase() + tab.slice(1)}
             </button>
           ))}
         </div>

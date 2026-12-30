@@ -168,7 +168,7 @@ export function ChatPanel({ chatId, onBack }: ChatPanelProps) {
   return (
     <div className="flex flex-col h-full bg-background relative border-r overflow-hidden shadow-sm">
       {/* Header */}
-      <div className="h-14 border-b flex items-center justify-between px-3 md:px-6 shrink-0 bg-surface z-10 sticky top-0">
+      <div className="h-14 border-b flex items-center justify-between gap-2 px-3 md:px-6 shrink-0 bg-surface z-10 sticky top-0">
         <div className="flex items-center gap-2 md:gap-3 min-w-0">
           {onBack && (
             <Button
@@ -181,18 +181,20 @@ export function ChatPanel({ chatId, onBack }: ChatPanelProps) {
               <ArrowLeft className="h-5 w-5" />
             </Button>
           )}
-          <h3 className="font-semibold text-[15px] truncate">Active Conversation</h3>
+          <h3 className="hidden lg:block font-semibold text-[15px] truncate">Active Conversation</h3>
           {!isConnected && (
-            <span className="text-[10px] bg-destructive/10 text-destructive font-medium px-2 py-0.5 rounded-full shrink-0">
-              Reconnecting...
+            <span className="text-[10px] bg-destructive/10 text-destructive font-medium px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap">
+              <span className="sm:hidden">Offline</span>
+              <span className="hidden sm:inline">Reconnecting...</span>
             </span>
           )}
         </div>
-        <div className="relative shrink-0">
+        <div className="relative shrink-0 min-w-0">
           <Search className="absolute left-2.5 top-2 h-3.5 w-3.5 text-muted-foreground" />
           <Input
-            placeholder="Search messages..."
-            className="pl-8 h-8 w-28 sm:w-48 text-xs bg-muted/50 border-transparent focus-visible:bg-background transition-all focus:w-48 sm:focus:w-64"
+            placeholder="Search..."
+            aria-label="Search messages"
+            className="pl-8 h-8 w-32 sm:w-44 lg:w-48 text-xs bg-muted/50 border-transparent focus-visible:bg-background transition-all focus:w-44 sm:focus:w-56"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />

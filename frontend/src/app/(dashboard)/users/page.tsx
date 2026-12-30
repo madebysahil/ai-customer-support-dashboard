@@ -134,21 +134,21 @@ export default function UsersPage() {
 
   return (
     <div className="flex flex-col gap-6 w-full max-w-[1200px] mx-auto p-4 md:p-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-semibold text-foreground">User Management & Audit</h1>
           <p className="text-sm text-foreground-muted">Manage staff roles and view immutable audit logs.</p>
         </div>
-        <div className="flex bg-background-subtle p-0.5 rounded-md border border-border-subtle shrink-0">
+        <div className="flex self-start sm:self-auto bg-background-subtle p-0.5 rounded-md border border-border-subtle shrink-0">
           <button 
             onClick={() => setActiveTab('users')} 
-            className={`px-4 py-1.5 text-xs font-medium rounded-[4px] transition-colors ${activeTab === 'users' ? 'bg-surface shadow-sm text-foreground' : 'text-foreground-muted hover:text-foreground'}`}
+            className={`min-h-[36px] md:min-h-0 px-4 py-1.5 text-xs font-medium rounded-[4px] whitespace-nowrap transition-colors ${activeTab === 'users' ? 'bg-surface shadow-sm text-foreground' : 'text-foreground-muted hover:text-foreground'}`}
           >
             Staff & Roles
           </button>
           <button 
             onClick={() => setActiveTab('audit')} 
-            className={`px-4 py-1.5 text-xs font-medium rounded-[4px] transition-colors ${activeTab === 'audit' ? 'bg-surface shadow-sm text-foreground' : 'text-foreground-muted hover:text-foreground'}`}
+            className={`min-h-[36px] md:min-h-0 px-4 py-1.5 text-xs font-medium rounded-[4px] whitespace-nowrap transition-colors ${activeTab === 'audit' ? 'bg-surface shadow-sm text-foreground' : 'text-foreground-muted hover:text-foreground'}`}
           >
             Audit Logs
           </button>
@@ -157,9 +157,9 @@ export default function UsersPage() {
 
       {activeTab === 'users' ? (
         <div className="bg-surface border border-border-subtle rounded-md flex flex-col">
-          <div className="p-4 border-b border-border-subtle flex justify-between items-center bg-background-subtle">
+          <div className="p-4 border-b border-border-subtle flex flex-wrap justify-between items-center gap-2 bg-background-subtle">
             <h3 className="text-sm font-semibold text-foreground flex items-center gap-2"><Users className="w-4 h-4" /> Active Staff</h3>
-            <Button size="sm" className="h-8 text-xs">Onboard User</Button>
+            <Button size="sm" className="min-h-[36px] md:min-h-0 h-8 text-xs shrink-0">Onboard User</Button>
           </div>
           {usersLoading ? (
             <div className="p-12 flex justify-center"><Loader2 className="h-6 w-6 animate-spin text-foreground-muted" /></div>
@@ -182,9 +182,9 @@ export default function UsersPage() {
                     </TableCell>
                     <TableCell>
                       {u.role === 'ADMINISTRATOR' ? (
-                        <span className="px-2 py-1 bg-primary/10 text-primary border border-primary/20 rounded text-[10px] uppercase font-bold">Administrator</span>
+                        <span className="px-2 py-1 bg-primary/10 text-primary border border-primary/20 rounded text-[10px] uppercase font-bold whitespace-nowrap">Administrator</span>
                       ) : (
-                        <span className="px-2 py-1 bg-surface-raised border border-border-subtle rounded text-[10px] uppercase font-bold text-foreground-muted">Support Agent</span>
+                        <span className="px-2 py-1 bg-surface-raised border border-border-subtle rounded text-[10px] uppercase font-bold text-foreground-muted whitespace-nowrap">Support Agent</span>
                       )}
                     </TableCell>
                     <TableCell>
@@ -193,7 +193,7 @@ export default function UsersPage() {
                       </span>
                     </TableCell>
                     <TableCell className="text-right flex items-center justify-end gap-2">
-                      <Button variant="outline" size="sm" className="h-7 text-[10px]"><Key className="w-3 h-3 mr-1" /> Reset Creds</Button>
+                      <Button variant="outline" size="sm" className="min-h-[36px] md:min-h-0 h-8 md:h-7 text-[10px] whitespace-nowrap"><Key className="w-3 h-3 mr-1" /> Reset Creds</Button>
                     </TableCell>
                   </TableRow>
                 ))}
