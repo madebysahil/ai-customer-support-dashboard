@@ -6,12 +6,17 @@ import { useChatMessages } from "@/hooks/useChats";
 import { useAuth } from "@/contexts/AuthContext";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Search, Loader2, ChevronDown, Sparkles } from "lucide-react";
+import { Search, Loader2, ChevronDown, Sparkles, ArrowLeft } from "lucide-react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { ChatComposer, ChatComposerHandle } from "./ChatComposer";
 import { ChatMessageItem } from "./ChatMessageItem";
 
-export function ChatPanel({ chatId }: { chatId: string }) {
+export interface ChatPanelProps {
+  chatId: string;
+  onBack?: () => void;
+}
+
+export function ChatPanel({ chatId, onBack }: ChatPanelProps) {
   const { user } = useAuth();
   const { socket, isConnected } = useSocket();
   const { data: history, isLoading } = useChatMessages(chatId);
@@ -163,20 +168,31 @@ export function ChatPanel({ chatId }: { chatId: string }) {
   return (
     <div className="flex flex-col h-full bg-background relative border-r overflow-hidden shadow-sm">
       {/* Header */}
-      <div className="h-14 border-b flex items-center justify-between px-6 shrink-0 bg-surface z-10 sticky top-0">
-        <div className="flex items-center gap-3">
-          <h3 className="font-semibold text-[15px]">Active Conversation</h3>
+      <div className="h-14 border-b flex items-center justify-between px-3 md:px-6 shrink-0 bg-surface z-10 sticky top-0">
+        <div className="flex items-center gap-2 md:gap-3 min-w-0">
+          {onBack && (
+            <Button
+              variant="ghost"
+              size="icon"
+              className="md:hidden -ml-1 min-h-[44px] min-w-[44px] h-11 w-11 text-foreground-muted hover:text-foreground shrink-0 rounded-full"
+              onClick={onBack}
+              aria-label="Back to conversations"
+            >
+              <ArrowLeft className="h-5 w-5" />
+            </Button>
+          )}
+          <h3 className="font-semibold text-[15px] truncate">Active Conversation</h3>
           {!isConnected && (
-            <span className="text-[10px] bg-destructive/10 text-destructive font-medium px-2 py-0.5 rounded-full">
+            <span className="text-[10px] bg-destructive/10 text-destructive font-medium px-2 py-0.5 rounded-full shrink-0">
               Reconnecting...
             </span>
           )}
         </div>
-        <div className="relative">
+        <div className="relative shrink-0">
           <Search className="absolute left-2.5 top-2 h-3.5 w-3.5 text-muted-foreground" />
           <Input
             placeholder="Search messages..."
-            className="pl-8 h-8 w-48 text-xs bg-muted/50 border-transparent focus-visible:bg-background transition-all focus:w-64"
+            className="pl-8 h-8 w-28 sm:w-48 text-xs bg-muted/50 border-transparent focus-visible:bg-background transition-all focus:w-48 sm:focus:w-64"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />

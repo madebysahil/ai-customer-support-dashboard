@@ -49,6 +49,8 @@ export function TokenUsageChart({ data = [], className, height = 300 }: TokenUsa
             fontSize={12}
             tickLine={false}
             axisLine={false}
+            interval="preserveStartEnd"
+            minTickGap={20}
           />
           <YAxis
             stroke="hsl(var(--foreground-muted))"

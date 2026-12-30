@@ -7,11 +7,25 @@ import { chatRepository } from '../../repositories/chat.repository';
 import { messageRepository } from '../../repositories/message.repository';
 import { Server } from 'socket.io';
 import { logger } from '../../utils/logger';
+import { prisma } from '../../utils/prisma';
 
 export type AiProcessingState = 'IDLE' | 'THINKING' | 'RESPONDING' | 'FAILED' | 'ESCALATED';
 
 export class AiOrchestrator {
   private provider: IAiProvider;
+  private async getConfidenceThreshold(): Promise<number> {
+    try {
+      const setting = await prisma.systemSetting.findUnique({
+        where: { configKey: 'ai.confidence_threshold' },
+        select: { configValue: true },
+      });
+      const value = setting?.configValue;
+      if (typeof value === 'number' && value >= 0 && value <= 1) return value;
+    } catch (error: any) {
+      logger.warn('Could not read AI confidence threshold; using 60% default', { error: error.message });
+    }
+    return 0.6;
+  }
 
   constructor(provider: IAiProvider = openrouterProvider) {
     this.provider = provider;
@@ -83,8 +97,9 @@ export class AiOrchestrator {
         response.metadata.citations = citations;
       }
 
-      // Check for implicit escalation
-      if (response.metadata.confidenceScore < 0.6 || response.text.toLowerCase().includes('escalating')) {
+      // Escalate low-confidence answers using the workspace's configured threshold.
+      const confidenceThreshold = await this.getConfidenceThreshold();
+      if (response.metadata.confidenceScore < confidenceThreshold || response.text.toLowerCase().includes('escalating')) {
         this.broadcastState(io, chatId, 'ESCALATED');
         await chatRepository.update(chatId, { status: 'QUEUED' }); // Pass to human list
         

@@ -18,7 +18,7 @@ const tierDirectories = {
 };
 
 console.log('================================================================================');
-console.log('        SUPPORTPILOT E2E REQUIREMENT-DRIVEN TEST SUITE RUNNER                   ');
+console.log('        KOVA E2E REQUIREMENT-DRIVEN TEST SUITE RUNNER                   ');
 console.log('================================================================================');
 console.log(`Environment: Node ${process.version}`);
 console.log(`Workspace:   ${rootDir}`);

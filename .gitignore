@@ -31,6 +31,14 @@ Thumbs.db
 .prisma/
 
 # TypeScript
-*.tsbuildinfo.agents/
+*.tsbuildinfo
+
+# Local agent / audit artifacts
+.agents/
+ORIGINAL_REQUEST.md
+audit_report.md
+frontend/AGENTS.md
+frontend/CLAUDE.md
+frontend/mock-google-fonts.json
 baseline-bundle.json
 test-cors.js

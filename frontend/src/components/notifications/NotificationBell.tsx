@@ -44,15 +44,14 @@ export function NotificationBell({ className }: NotificationBellProps = {}) {
           variant="ghost"
           size="icon"
           className={cn(
-            "relative rounded-md h-8 w-8 text-foreground-muted hover:text-foreground hover:bg-background-subtle",
+            "relative rounded-md min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 h-10 w-10 md:h-8 md:w-8 text-foreground-muted hover:text-foreground hover:bg-background-subtle",
             className
           )}
         >
           <Bell className="h-4 w-4" />
           {count > 0 && (
-            <span className="absolute top-1.5 right-1.5 flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-critical opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-critical" />
+            <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full border-2 border-surface bg-critical px-1 text-[10px] font-semibold leading-none text-white tabular-nums">
+              {count > 99 ? "99+" : count}
             </span>
           )}
           <span className="sr-only">Notifications ({count} unread)</span>
@@ -70,7 +69,7 @@ export function NotificationBell({ className }: NotificationBellProps = {}) {
             notifications.map((n: any) => (
               <Link
                 key={n.id}
-                href={n.linkUrl || '#'}
+                href={n.linkUrl || '/notifications'}
                 onClick={() => !n.isRead && markRead.mutate(n.id)}
                 className={cn(
                   "p-4 border-b border-border-subtle last:border-0 hover:bg-muted/50 transition-colors",

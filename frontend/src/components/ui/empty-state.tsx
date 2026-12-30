@@ -1,7 +1,6 @@
 import * as React from "react"
 import { LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 
 export interface EmptyStateProps extends React.HTMLAttributes<HTMLDivElement> {

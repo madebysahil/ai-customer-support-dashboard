@@ -1,4 +1,3 @@
-import React, { useState } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Book, User, MessageSquare, Briefcase, FileText, Activity } from "lucide-react";
 import { useCustomer } from '@/hooks/useCustomers';
@@ -38,7 +37,7 @@ export function ContextPanel({ activeContext = {}, onContextChange }: ContextPan
         </TabsList>
 
         <TabsContent value="knowledge" className="flex-1 p-0 overflow-y-auto m-0">
-          <div className="flex flex-col items-center justify-center h-full p-6 text-center animate-in fade-in zoom-in duration-500">
+          <div className="flex flex-col items-center justify-center h-full p-6 text-center animate-in fade-in duration-150">
             <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
               <Book className="h-6 w-6 text-primary" />
             </div>
@@ -93,7 +92,7 @@ export function ContextPanel({ activeContext = {}, onContextChange }: ContextPan
               )}
             </div>
           ) : (
-            <div className="flex flex-col items-center justify-center h-full p-6 text-center animate-in fade-in zoom-in duration-500">
+            <div className="flex flex-col items-center justify-center h-full p-6 text-center animate-in fade-in duration-150">
               <div className="h-12 w-12 rounded-full bg-muted flex items-center justify-center mb-4">
                 <User className="h-6 w-6 text-muted-foreground" />
               </div>
@@ -107,7 +106,7 @@ export function ContextPanel({ activeContext = {}, onContextChange }: ContextPan
         </TabsContent>
 
         <TabsContent value="conversation" className="flex-1 p-0 overflow-y-auto m-0">
-          <div className="flex flex-col items-center justify-center h-full p-6 text-center animate-in fade-in zoom-in duration-500">
+          <div className="flex flex-col items-center justify-center h-full p-6 text-center animate-in fade-in duration-150">
             <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
               <MessageSquare className="h-6 w-6 text-primary" />
             </div>

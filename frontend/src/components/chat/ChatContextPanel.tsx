@@ -1,8 +1,6 @@
-import React from 'react';
 import { useCustomer } from '@/hooks/useCustomers';
 import { useTickets } from '@/hooks/useTickets';
 import { useChats } from '@/hooks/useChats';
-import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { User, FileText, AlertTriangle, MessageSquare, Zap, Activity, Briefcase } from "lucide-react";
 
@@ -21,7 +19,7 @@ export function ChatContextPanel({ chatId }: { chatId: string | null }) {
 
   if (!chatId || (!isLoadingCustomer && !customer)) {
     return (
-      <div className="flex flex-col h-full bg-background items-center justify-center p-6 text-center animate-in fade-in zoom-in duration-500">
+      <div className="flex flex-col h-full bg-background items-center justify-center p-6 text-center animate-in fade-in duration-150">
         <div className="h-16 w-16 rounded-full bg-muted flex items-center justify-center mb-4">
           <User className="h-8 w-8 text-muted-foreground opacity-50" />
         </div>

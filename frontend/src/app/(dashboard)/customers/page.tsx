@@ -2,13 +2,6 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Search, Plus, Filter, MoreHorizontal, Loader2 } from "lucide-react"
@@ -45,7 +38,7 @@ export default function CustomersPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6 max-w-[1200px] mx-auto w-full p-4 md:p-6 pb-20 md:pb-6">
+    <div className="flex flex-col gap-6 max-w-[1200px] mx-auto w-full p-4 md:p-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-semibold text-foreground">Customers</h1>
@@ -71,7 +64,7 @@ export default function CustomersPage() {
       </div>
 
       <div className="border border-border-subtle rounded-md bg-surface overflow-hidden">
-        <Table>
+        <Table className="min-w-[600px]">
           <TableHeader className="bg-background-subtle">
             <TableRow className="hover:bg-transparent border-border-subtle">
               <TableHead className="text-foreground-muted">Customer</TableHead>

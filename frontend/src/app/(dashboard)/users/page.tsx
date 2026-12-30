@@ -37,7 +37,7 @@ function AuditLogVirtualTable({ logs, auditLoading }: { logs: any[]; auditLoadin
 
   return (
     <div ref={tableContainerRef} className="max-h-[560px] overflow-auto border-b">
-      <Table>
+      <Table className="min-w-[680px]">
         <TableHeader className="sticky top-0 bg-background-subtle z-10 shadow-sm">
           <TableRow>
             <TableHead>Timestamp</TableHead>
@@ -73,7 +73,10 @@ function AuditLogVirtualTable({ logs, auditLoading }: { logs: any[]; auditLoadin
                     {log.action}
                   </span>
                 </TableCell>
-                <TableCell className="text-xs text-foreground-muted">
+                <TableCell 
+                  className="text-xs text-foreground-muted max-w-[260px] truncate"
+                  title={`${log.resourceType}: ${log.resourceId} ${log.newState ? JSON.stringify(log.newState) : ''}`}
+                >
                   {log.resourceType}: {log.resourceId} {log.newState ? JSON.stringify(log.newState) : ''}
                 </TableCell>
               </TableRow>
@@ -130,7 +133,7 @@ export default function UsersPage() {
   const logs = auditData?.data || [];
 
   return (
-    <div className="flex flex-col gap-6 w-full max-w-[1200px] mx-auto p-4 md:p-6 pb-20 md:pb-6">
+    <div className="flex flex-col gap-6 w-full max-w-[1200px] mx-auto p-4 md:p-6">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-semibold text-foreground">User Management & Audit</h1>
@@ -161,7 +164,7 @@ export default function UsersPage() {
           {usersLoading ? (
             <div className="p-12 flex justify-center"><Loader2 className="h-6 w-6 animate-spin text-foreground-muted" /></div>
           ) : (
-            <Table>
+            <Table className="min-w-[560px]">
               <TableHeader>
                 <TableRow>
                   <TableHead>User</TableHead>

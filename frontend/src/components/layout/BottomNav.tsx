@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { LayoutDashboard, MessageSquare, Ticket, Sparkles, Menu } from "lucide-react"
+import { LayoutDashboard, MessageSquare, Ticket, Sparkles } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 export function BottomNav() {

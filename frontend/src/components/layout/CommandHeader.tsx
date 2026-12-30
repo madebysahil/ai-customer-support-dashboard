@@ -21,8 +21,6 @@ import {
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
 import {
   Sheet,
   SheetContent,
@@ -36,7 +34,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
   DropdownMenuGroup,
-  DropdownMenuShortcut,
 } from "@/components/ui/dropdown-menu"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { NotificationBell } from "@/components/notifications/NotificationBell"
@@ -49,6 +46,13 @@ export function CommandHeader() {
   const [isLoggingOut, setIsLoggingOut] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isCmdkOpen, setIsCmdkOpen] = useState(false)
+  const userInitials = user?.fullName
+    ?.trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase() || "?"
 
   // Automatically close the mobile menu when the user navigates to a new page
   useEffect(() => {
@@ -81,7 +85,7 @@ export function CommandHeader() {
         <div className="md:hidden">
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="text-foreground-muted hover:text-foreground">
+              <Button variant="ghost" size="icon" className="min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 text-foreground-muted hover:text-foreground">
                 <Menu className="h-5 w-5" />
                 <span className="sr-only">Toggle menu</span>
               </Button>
@@ -101,7 +105,7 @@ export function CommandHeader() {
               onClick={() => setIsCmdkOpen(true)}
             >
               <Search className="h-4 w-4 mr-2" />
-              <span className="text-sm">Search anything...</span>
+              <span className="text-sm">Jump to a page...</span>
               <div className="ml-auto flex items-center gap-1 text-[10px] font-semibold bg-surface px-1.5 py-0.5 rounded border border-border">
                 <Command className="h-3 w-3" />
                 <span>K</span>
@@ -114,7 +118,7 @@ export function CommandHeader() {
           <Button
             variant="ghost"
             size="icon"
-            className="rounded-md h-8 w-8 text-foreground-muted hover:text-foreground hover:bg-background-subtle"
+            className="rounded-md min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 h-10 w-10 md:h-8 md:w-8 text-foreground-muted hover:text-foreground hover:bg-background-subtle"
             onClick={() => setTheme(theme === "light" ? "dark" : "light")}
           >
             <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
@@ -126,10 +130,10 @@ export function CommandHeader() {
           
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="rounded-full ml-1 h-8 w-8 ring-2 ring-transparent hover:ring-primary/20 transition-all duration-200">
+              <Button variant="ghost" size="icon" className="rounded-full ml-1 min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 h-10 w-10 md:h-8 md:w-8 ring-2 ring-transparent hover:ring-primary/20 transition-all duration-200">
                 <Avatar className="h-8 w-8 border border-border-subtle">
-                  <AvatarImage src={user?.avatarUrl || "https://github.com/shadcn.png"} alt={user?.fullName || "User"} />
-                  <AvatarFallback className="text-[11px] font-medium">{user?.role === 'ADMINISTRATOR' ? 'AD' : 'JD'}</AvatarFallback>
+                  {user?.avatarUrl && <AvatarImage src={user.avatarUrl} alt={user?.fullName || "User"} />}
+                  <AvatarFallback className="text-[11px] font-medium">{userInitials}</AvatarFallback>
                 </Avatar>
                 <span className="sr-only">Toggle user menu</span>
               </Button>
@@ -139,7 +143,7 @@ export function CommandHeader() {
                 <div className="flex flex-col space-y-1 p-1">
                   <p className="text-sm font-semibold leading-none text-foreground">{user?.fullName || 'John Doe'}</p>
                   <p className="text-[11px] leading-none text-foreground-muted">
-                    {user?.email || 'admin@supportpilot.com'}
+                    {user?.email || 'admin@kova.io'}
                   </p>
                 </div>
               </DropdownMenuLabel>

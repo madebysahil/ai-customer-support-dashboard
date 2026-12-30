@@ -13,12 +13,10 @@ type FilterTab = 'all' | 'unread' | 'assigned' | 'waiting' | 'ai';
 export const ConversationListItem = React.memo(function ConversationListItem({
   chat,
   isActive,
-  index,
   onSelect,
 }: {
   chat: any;
   isActive: boolean;
-  index: number;
   onSelect: (id: string) => void;
 }) {
   const lastMessage = chat.messages?.[chat.messages.length - 1] || chat.messages?.[0];
@@ -28,8 +26,7 @@ export const ConversationListItem = React.memo(function ConversationListItem({
   return (
     <button
       onClick={() => onSelect(chat.id)}
-      style={{ animationDelay: `${index < 20 ? index * 50 : 0}ms`, animationFillMode: 'backwards' }}
-      className={`animate-slide-up flex items-start gap-3 p-3 text-left cursor-pointer transition-colors border-b border-border-subtle last:border-0 relative w-full ${
+      className={`flex items-start gap-3 p-3 text-left cursor-pointer transition-colors border-b border-border-subtle last:border-0 relative w-full ${
         isActive
           ? "bg-primary/5 border-l-2 border-l-primary"
           : "hover:bg-surface border-l-2 border-l-transparent"
@@ -84,8 +81,7 @@ export const ConversationListItem = React.memo(function ConversationListItem({
     prev.chat.status === next.chat.status &&
     prev.chat.assignedToId === next.chat.assignedToId &&
     prev.chat.messages?.length === next.chat.messages?.length &&
-    prev.onSelect === next.onSelect &&
-    prev.index === next.index
+    prev.onSelect === next.onSelect
   );
 });
 
@@ -189,12 +185,11 @@ export function ConversationList({ activeChatId, onSelect }: { activeChatId: str
           </div>
         ) : (
           <div className="flex flex-col">
-            {filteredChats.map((chat: any, index: number) => (
+            {filteredChats.map((chat: any) => (
               <ConversationListItem
                 key={chat.id}
                 chat={chat}
                 isActive={activeChatId === chat.id}
-                index={index}
                 onSelect={onSelect}
               />
             ))}

@@ -24,7 +24,7 @@ describe('Tier 4: Scenario D — Mobile On-The-Go Agent Incident Triage', () => 
     assert.ok(bottomNav.includes('fixed bottom-0') || bottomNav.includes('fixed'), 'BottomNav must be pinned to viewport bottom');
 
     const layout = readFrontendFile('src/app/(dashboard)/layout.tsx');
-    assert.ok(layout.includes('pb-14') || layout.includes('pb-20'), 'Layout must clear fixed bottom navigation on mobile');
+    assert.ok(layout.includes('pb-[calc(3.5rem') || layout.includes('pb-14') || layout.includes('pb-20'), 'Layout must clear fixed bottom navigation on mobile');
 
     // 2. Mobile agent authenticates
     agentSession = await loginAs(app, 'agent@example.com', 'Password123!');

@@ -66,12 +66,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let mounted = true;
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 6000);
     
     const initAuth = async () => {
       try {
         if (!getAccessToken()) {
           // Attempt silent refresh
-          const res = await api.post('/auth/refresh', {});
+          const res = await api.post('/auth/refresh', {}, { signal: controller.signal });
           if (res.ok) {
             const data = await res.json();
             setAccessToken(data.accessToken);
@@ -86,16 +88,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
       } catch (e: any) {
         // Only log non-401 errors to avoid Next.js dev overlay for expected "Missing refresh token"
-        if (e?.status !== 401) {
+        if (e?.status !== 401 && e?.name !== 'AbortError') {
           console.error("Auth init failed", e);
         }
       } finally {
+        window.clearTimeout(timeoutId);
         if (mounted) setIsLoading(false);
       }
     };
 
     initAuth();
-    return () => { mounted = false; };
+    return () => {
+      mounted = false;
+      window.clearTimeout(timeoutId);
+      controller.abort();
+    };
   }, []);
 
   const login = async (credentials: any) => {

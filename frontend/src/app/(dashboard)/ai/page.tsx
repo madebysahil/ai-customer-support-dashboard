@@ -5,7 +5,7 @@ import { SidebarHistory } from '@/components/ai/SidebarHistory';
 import { ChatWorkspace } from '@/components/ai/ChatWorkspace';
 import { ContextPanel } from '@/components/ai/ContextPanel';
 import { aiStorageService, AiSession, AiMessage } from '@/services/aiStorage.service';
-import { api, getAccessToken } from '@/lib/api';
+import { getAccessToken } from '@/lib/api';
 
 export default function AiAssistantPage() {
   const [sessions, setSessions] = useState<AiSession[]>([]);

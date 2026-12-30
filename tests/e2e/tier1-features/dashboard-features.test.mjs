@@ -20,15 +20,15 @@ describe('Tier 1: Dashboard & Analytics Features', () => {
     assert.ok(dashboardPage.includes('max-w-[1200px]'), 'Must enforce max-w-[1200px] layout bound');
     assert.ok(dashboardPage.includes('w-full'), 'Must enforce w-full to prevent flex collapse');
     assert.ok(dashboardPage.includes('mx-auto'), 'Must center layout with mx-auto');
-    assert.ok(dashboardPage.includes('pb-20') || dashboardPage.includes('pb-14'), 'Must have mobile bottom navigation clearance');
+    assert.ok(dashboardPage.includes('p-4') && dashboardPage.includes('md:p-6'), 'Must have responsive padding');
   });
 
   it('FEAT-PAGE-01: MetricCard and KPI deck rendered on Dashboard', () => {
     const dashboardPage = readFrontendFile('src/app/(dashboard)/dashboard/page.tsx');
     assert.ok(dashboardPage.includes('MetricCard'), 'Must mount MetricCard primitive');
-    assert.ok(dashboardPage.includes('Open Tickets'), 'Must display Open Tickets metric');
-    assert.ok(dashboardPage.includes('Live Chats'), 'Must display Live Chats metric');
-    assert.ok(dashboardPage.includes('AI Resolution'), 'Must display AI Resolution rate');
+    assert.ok(dashboardPage.includes('Open tickets'), 'Must display Open tickets metric');
+    assert.ok(dashboardPage.includes('Active conversations'), 'Must display Active conversations metric');
+    assert.ok(dashboardPage.includes('AI escalation rate'), 'Must display AI escalation rate metric');
   });
 
   it('FEAT-COMP-04: MetricCard primitive supports tabular-nums and layout contracts', () => {
@@ -52,8 +52,8 @@ describe('Tier 1: Dashboard & Analytics Features', () => {
       t.diagnostic('Implementation Gap (M4): Time-series area chart and sentiment donut chart pending M4 migration');
     }
 
-    // Baseline check: dashboard provides an analytics container slot
-    assert.ok(dashboardPage.includes('Advanced Reporting') || dashboardPage.includes('Chart'), 'Dashboard must contain reporting section');
+    // Baseline check: dashboard provides a direct link to the analytics reporting view
+    assert.ok(dashboardPage.includes("router.push('/analytics')") || dashboardPage.includes('Chart'), 'Dashboard must link to analytics reporting view');
   });
 
   it('Analytics API Contract: GET /api/v1/analytics/ai returns operational KPIs', async () => {

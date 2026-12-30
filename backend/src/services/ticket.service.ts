@@ -73,8 +73,10 @@ export class TicketService {
   }
 
   async listTickets(options: any) {
-    const page = parseInt(options.page as string) || 1;
-    const limit = parseInt(options.limit as string) || 20;
+    const rawPage = parseInt(options.page as string, 10);
+    const rawLimit = parseInt(options.limit as string, 10);
+    const page = Number.isFinite(rawPage) && rawPage >= 1 ? rawPage : 1;
+    const limit = Number.isFinite(rawLimit) && rawLimit >= 1 ? Math.min(rawLimit, 100) : 20;
     const { status, priority, assignedToId, search } = options;
     const skip = (page - 1) * limit;
 

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { MessageSquare, Plus, MoreVertical, Trash2, Pin, Search, Edit2, Check, X } from "lucide-react";
@@ -85,7 +85,7 @@ export function SidebarHistory({ sessions, activeSessionId, onSelect, onNew, onD
       {!editingId && (
         <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon" className="h-6 w-6 opacity-0 group-hover:opacity-100 shrink-0">
+          <Button variant="ghost" size="icon" className="h-6 w-6 opacity-100 md:opacity-0 md:group-hover:opacity-100 shrink-0 transition-opacity">
             <MoreVertical className="h-3 w-3" />
           </Button>
         </DropdownMenuTrigger>

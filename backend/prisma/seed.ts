@@ -55,63 +55,77 @@ async function main() {
   }
   console.log(`✅ Seeded ${customers.length} customers.`);
 
-  // 3. Create Knowledge Documents
-  const kb1 = await prisma.knowledgeDocument.create({
-    data: {
+  // 3. Create Knowledge Documents (idempotent by title)
+  const knowledgeSeed = [
+    {
       title: 'Return and Refund Policy',
       originalFileName: 'returns_policy_v2.pdf',
       mimeType: 'application/pdf',
-      status: 'READY',
+      status: 'READY' as const,
       category: 'Policies',
       tags: ['returns', 'refunds', 'shipping'],
       authorId: admin.id,
-    }
-  });
-  const kb2 = await prisma.knowledgeDocument.create({
-    data: {
+    },
+    {
       title: 'API Authentication Guide',
       originalFileName: 'api_auth_guide.md',
       mimeType: 'text/markdown',
-      status: 'READY',
+      status: 'READY' as const,
       category: 'Technical Integration',
       tags: ['api', 'authentication', 'oauth'],
       authorId: agent.id,
+    },
+  ];
+  for (const doc of knowledgeSeed) {
+    const existing = await prisma.knowledgeDocument.findFirst({ where: { title: doc.title } });
+    if (!existing) {
+      await prisma.knowledgeDocument.create({ data: doc });
     }
-  });
+  }
   console.log('✅ Seeded Knowledge Documents.');
 
-  // 4. Create Chats and Messages
-  const chat1 = await prisma.chat.create({
-    data: {
-      customerId: customers[0].id,
-      assignedAgentId: agent.id,
-      status: 'IN_PROGRESS',
-      channelOrigin: 'WEB_WIDGET',
-      messages: {
-        create: [
-          { authorType: 'CUSTOMER', authorId: customers[0].id, content: 'Hi, I need help with my recent order #99281.', isRead: true },
-          { authorType: 'AI_ASSISTANT', authorId: 'system', content: 'Hello John! I see your order #99281 is currently in transit. Can I help you with anything specific about it?', isRead: true },
-          { authorType: 'CUSTOMER', authorId: customers[0].id, content: 'Yes, the shipping address is wrong.', isRead: true },
-          { authorType: 'SUPPORT_AGENT', authorId: agent.id, content: 'I can help you update that address right now. What should it be?', isRead: false },
-        ]
-      }
-    }
+  // 4. Create Chats and Messages (idempotent by customer + existing count)
+  let chat1 = await prisma.chat.findFirst({
+    where: { customerId: customers[0].id, channelOrigin: 'WEB_WIDGET' },
   });
+  if (!chat1) {
+    chat1 = await prisma.chat.create({
+      data: {
+        customerId: customers[0].id,
+        assignedAgentId: agent.id,
+        status: 'IN_PROGRESS',
+        channelOrigin: 'WEB_WIDGET',
+        messages: {
+          create: [
+            { authorType: 'CUSTOMER', authorId: customers[0].id, content: 'Hi, I need help with my recent order #99281.', isRead: true },
+            { authorType: 'AI_ASSISTANT', authorId: 'system', content: 'Hello John! I see your order #99281 is currently in transit. Can I help you with anything specific about it?', isRead: true },
+            { authorType: 'CUSTOMER', authorId: customers[0].id, content: 'Yes, the shipping address is wrong.', isRead: true },
+            { authorType: 'SUPPORT_AGENT', authorId: agent.id, content: 'I can help you update that address right now. What should it be?', isRead: false },
+          ]
+        }
+      }
+    });
+  }
 
-  const chat2 = await prisma.chat.create({
-    data: {
-      customerId: customers[1].id,
-      status: 'AI_HANDLED',
-      channelOrigin: 'WEB_WIDGET',
-      closedAt: new Date(),
-      messages: {
-        create: [
-          { authorType: 'CUSTOMER', authorId: customers[1].id, content: 'Where can I find the API documentation?', isRead: true },
-          { authorType: 'AI_ASSISTANT', authorId: 'system', content: 'You can find our full API documentation at https://docs.example.com. Let me know if you need help finding a specific endpoint.', isRead: true },
-        ]
-      }
-    }
+  const existingChat2 = await prisma.chat.findFirst({
+    where: { customerId: customers[1].id, channelOrigin: 'WEB_WIDGET' },
   });
+  if (!existingChat2) {
+    await prisma.chat.create({
+      data: {
+        customerId: customers[1].id,
+        status: 'AI_HANDLED',
+        channelOrigin: 'WEB_WIDGET',
+        closedAt: new Date(),
+        messages: {
+          create: [
+            { authorType: 'CUSTOMER', authorId: customers[1].id, content: 'Where can I find the API documentation?', isRead: true },
+            { authorType: 'AI_ASSISTANT', authorId: 'system', content: 'You can find our full API documentation at https://docs.example.com. Let me know if you need help finding a specific endpoint.', isRead: true },
+          ]
+        }
+      }
+    });
+  }
   console.log('✅ Seeded Chats and Messages.');
 
   // 5. Create Tickets
@@ -155,49 +169,60 @@ async function main() {
   });
   console.log('✅ Seeded Tickets.');
 
-  // 6. Create Notifications
-  await prisma.notification.createMany({
-    data: [
-      { recipientId: agent.id, title: 'New Ticket Assigned', message: 'TKT-1001 has been assigned to you.', priorityTier: 'INFO', isRead: false },
-      { recipientId: agent.id, title: 'SLA Warning', message: 'TKT-1002 is approaching SLA breach.', priorityTier: 'WARNING', isRead: false },
-      { recipientId: admin.id, title: 'System Update', message: 'Maintenance scheduled for tonight at 2AM UTC.', priorityTier: 'INFO', isRead: true },
-    ]
-  });
+  // 6. Create Notifications (idempotent)
+  const existingNotifications = await prisma.notification.count();
+  if (existingNotifications === 0) {
+    await prisma.notification.createMany({
+      data: [
+        { recipientId: agent.id, title: 'New Ticket Assigned', message: 'TKT-1001 has been assigned to you.', priorityTier: 'INFO', isRead: false },
+        { recipientId: agent.id, title: 'SLA Warning', message: 'TKT-1002 is approaching SLA breach.', priorityTier: 'WARNING', isRead: false },
+        { recipientId: admin.id, title: 'System Update', message: 'Maintenance scheduled for tonight at 2AM UTC.', priorityTier: 'INFO', isRead: true },
+      ]
+    });
+  }
   console.log('✅ Seeded Notifications.');
 
-  // 7. Create Analytics Events
-  const events = [];
-  const now = Date.now();
-  for (let i = 0; i < 30; i++) {
-    const isEscalation = Math.random() > 0.8; // 20% escalation rate
-    const recordedAt = new Date(now - Math.random() * 30 * 24 * 60 * 60 * 1000);
-    
-    if (isEscalation) {
-      events.push({
-        eventType: 'AI_ESCALATION',
-        metricVal: Math.random() * 0.5 + 0.1, // Low confidence
-        dimensions: { reason: 'confidence_threshold', priority: ['HIGH', 'MEDIUM', 'LOW'][Math.floor(Math.random() * 3)] },
-        recordedAt
-      });
-    } else {
-      events.push({
-        eventType: 'AI_RESPONSE',
-        metricVal: Math.random() * 0.2 + 0.8, // High confidence 0.8-1.0
-        dimensions: { tokens: Math.floor(Math.random() * 100) + 50 },
-        recordedAt
-      });
+  // 7. Create Analytics Events (idempotent)
+  const existingEvents = await prisma.analyticsEvent.count();
+  if (existingEvents === 0) {
+    const events = [];
+    const now = Date.now();
+    for (let i = 0; i < 30; i++) {
+      const isEscalation = Math.random() > 0.8; // 20% escalation rate
+      const recordedAt = new Date(now - Math.random() * 30 * 24 * 60 * 60 * 1000);
+      
+      if (isEscalation) {
+        events.push({
+          eventType: 'AI_ESCALATION',
+          metricVal: Math.random() * 0.5 + 0.1, // Low confidence
+          dimensions: { reason: 'confidence_threshold', priority: ['HIGH', 'MEDIUM', 'LOW'][Math.floor(Math.random() * 3)] },
+          recordedAt
+        });
+      } else {
+        events.push({
+          eventType: 'AI_RESPONSE',
+          metricVal: Math.random() * 0.2 + 0.8, // High confidence 0.8-1.0
+          dimensions: { tokens: Math.floor(Math.random() * 100) + 50 },
+          recordedAt
+        });
+      }
     }
+    await prisma.analyticsEvent.createMany({ data: events });
+    console.log(`✅ Seeded ${events.length} Analytics Events.`);
+  } else {
+    console.log(`ℹ️ Skipped Analytics Events (${existingEvents} already exist).`);
   }
-  await prisma.analyticsEvent.createMany({ data: events });
-  console.log(`✅ Seeded ${events.length} Analytics Events.`);
 
-  // 8. Create Audit Logs
-  await prisma.auditLog.createMany({
-    data: [
-      { actorId: admin.id, action: 'Role Updated', resourceType: 'User', resourceId: agent.id, previousState: { role: 'SUPPORT_AGENT' }, newState: { role: 'SUPPORT_AGENT' }, ipAddress: '192.168.1.1' },
-      { actorId: null, action: 'Settings Modified', resourceType: 'SystemSetting', resourceId: 'ai.confidence_threshold', newState: { value: 0.85 }, ipAddress: '127.0.0.1' },
-    ]
-  });
+  // 8. Create Audit Logs (idempotent)
+  const existingAuditLogs = await prisma.auditLog.count();
+  if (existingAuditLogs === 0) {
+    await prisma.auditLog.createMany({
+      data: [
+        { actorId: admin.id, action: 'Role Updated', resourceType: 'User', resourceId: agent.id, previousState: { role: 'SUPPORT_AGENT' }, newState: { role: 'SUPPORT_AGENT' }, ipAddress: '192.168.1.1' },
+        { actorId: null, action: 'Settings Modified', resourceType: 'SystemSetting', resourceId: 'ai.confidence_threshold', newState: { value: 0.85 }, ipAddress: '127.0.0.1' },
+      ]
+    });
+  }
   console.log('✅ Seeded Audit Logs.');
 
 }

@@ -26,6 +26,13 @@ router.patch('/:key', requireAuth, requireRole('ADMINISTRATOR'), async (req, res
     const { key } = req.params;
     const { value } = req.body;
     const userId = (req as any).user.sub;
+
+    if (value === undefined) {
+      return res.status(400).json({ status: 400, detail: 'Setting value is required.' });
+    }
+    if (key === 'ai.confidence_threshold' && (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 1)) {
+      return res.status(400).json({ status: 400, detail: 'Confidence threshold must be a number between 0 and 1.' });
+    }
     
     const setting = await prisma.systemSetting.upsert({
       where: { configKey: key },

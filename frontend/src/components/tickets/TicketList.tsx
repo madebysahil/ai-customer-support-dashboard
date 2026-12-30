@@ -3,9 +3,18 @@
 import React, { useState, useMemo, useRef, useCallback } from "react";
 import { useTickets, Ticket, useUpdateTicket } from "@/hooks/useTickets";
 import { Input } from "@/components/ui/input";
-import { Search, LayoutList, LayoutGrid, AlertCircle, Clock, CheckCircle2, X } from "lucide-react";
+import { Search, LayoutList, LayoutGrid, AlertCircle, Clock, CheckCircle2, X, ChevronDown } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+} from "@/components/ui/dropdown-menu";
 import { useVirtualizer } from "@tanstack/react-virtual";
 
 type ViewMode = "list" | "kanban";
@@ -29,19 +38,17 @@ const PRIORITY_COLORS: Record<string, string> = {
 export const TicketListItem = React.memo(function TicketListItem({
   ticket,
   isActive,
-  index,
   onClick,
 }: {
   ticket: Ticket;
   isActive: boolean;
-  index: number;
   onClick: (id: string) => void;
 }) {
   return (
-    <div
+    <button
+      type="button"
       onClick={() => onClick(ticket.id)}
-      style={{ animationDelay: `${index < 20 ? index * 50 : 0}ms`, animationFillMode: 'backwards' }}
-      className={`animate-slide-up flex flex-col p-4 border-b border-border-subtle cursor-pointer transition-colors hover:bg-surface ${
+      className={`w-full text-left flex flex-col p-4 border-b border-border-subtle cursor-pointer transition-colors hover:bg-surface ${
         isActive ? "bg-primary/5 border-l-2 border-l-primary" : "border-l-2 border-l-transparent"
       }`}
     >
@@ -59,30 +66,37 @@ export const TicketListItem = React.memo(function TicketListItem({
           {new Date(ticket.createdAt).toLocaleDateString()}
         </span>
       </div>
-    </div>
+    </button>
   );
-}, (prev, next) => prev.ticket === next.ticket && prev.isActive === next.isActive && prev.index === next.index);
+}, (prev, next) => prev.ticket === next.ticket && prev.isActive === next.isActive);
 
 export const TicketKanbanCard = React.memo(function TicketKanbanCard({
   ticket,
   isActive,
-  index,
   onClick,
   onDragStart,
+  onStatusChange,
 }: {
   ticket: Ticket;
   isActive: boolean;
-  index: number;
   onClick: (id: string) => void;
   onDragStart: (e: React.DragEvent, id: string) => void;
+  onStatusChange?: (ticketId: string, status: StatusType) => void;
 }) {
   return (
     <div
       draggable
+      role="button"
+      tabIndex={0}
       onDragStart={(e) => onDragStart(e, ticket.id)}
       onClick={() => onClick(ticket.id)}
-      style={{ animationDelay: `${index < 20 ? index * 50 : 0}ms`, animationFillMode: 'backwards' }}
-      className={`animate-slide-up bg-background p-3 rounded-md border border-border-subtle shadow-sm cursor-grab active:cursor-grabbing hover:border-primary/50 transition-colors ${
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault()
+          onClick(ticket.id)
+        }
+      }}
+      className={`bg-background p-3 rounded-md border border-border-subtle shadow-sm cursor-grab active:cursor-grabbing hover:border-primary/50 transition-colors ${
         isActive ? "ring-1 ring-primary" : ""
       }`}
     >
@@ -98,10 +112,45 @@ export const TicketKanbanCard = React.memo(function TicketKanbanCard({
           {ticket.customer?.displayName?.[0] || "?"}
         </div>
         <span className="truncate flex-1">{ticket.customer?.displayName || "Unknown"}</span>
+
+        {/* Mobile Status Change Dropdown (< md only) */}
+        {onStatusChange && (
+          <div className="md:hidden shrink-0" onClick={(e) => e.stopPropagation()}>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="h-8 px-2 text-[11px] font-medium border-border-subtle bg-surface hover:bg-surface-raised min-h-[44px] min-w-[44px] flex items-center gap-1"
+                  aria-label="Change ticket status"
+                >
+                  <span className={`w-1.5 h-1.5 rounded-full bg-current ${STATUS_MAP[ticket.status as StatusType]?.color?.split(' ')[0] || 'text-muted-foreground'}`} />
+                  <span>Move</span>
+                  <ChevronDown className="h-3 w-3 text-muted-foreground" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48 z-50">
+                <DropdownMenuLabel className="text-[10px] font-semibold text-foreground-muted uppercase tracking-wider">Move to Status</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                {(Object.keys(STATUS_MAP) as StatusType[]).map((st) => (
+                  <DropdownMenuItem
+                    key={st}
+                    disabled={ticket.status === st}
+                    onClick={() => onStatusChange(ticket.id, st)}
+                    className="flex items-center gap-2 py-2.5 min-h-[44px] cursor-pointer text-xs"
+                  >
+                    <span className={`p-1 rounded-sm ${STATUS_MAP[st].color}`}>{STATUS_MAP[st].icon}</span>
+                    <span className={ticket.status === st ? "font-semibold" : ""}>{STATUS_MAP[st].label}</span>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        )}
       </div>
     </div>
   );
-}, (prev, next) => prev.ticket === next.ticket && prev.isActive === next.isActive && prev.index === next.index);
+}, (prev, next) => prev.ticket === next.ticket && prev.isActive === next.isActive);
 
 export function TicketList({
   activeTicketId,
@@ -181,19 +230,21 @@ export function TicketList({
           <div className="flex items-center border border-border-subtle rounded-md overflow-hidden bg-background-subtle p-0.5">
             <button
               onClick={() => onViewModeChange("list")}
-              className={`p-1 transition-colors rounded-[4px] ${
+              className={`min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 p-2 md:p-1 flex items-center justify-center transition-colors rounded-[4px] ${
                 viewMode === "list" ? "bg-surface shadow-sm text-foreground" : "text-foreground-muted hover:text-foreground"
               }`}
               title="List View"
+              aria-label="List View"
             >
               <LayoutList className="w-4 h-4" />
             </button>
             <button
               onClick={() => onViewModeChange("kanban")}
-              className={`p-1 transition-colors rounded-[4px] ${
+              className={`min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 p-2 md:p-1 flex items-center justify-center transition-colors rounded-[4px] ${
                 viewMode === "kanban" ? "bg-surface shadow-sm text-foreground" : "text-foreground-muted hover:text-foreground"
               }`}
               title="Kanban View"
+              aria-label="Kanban View"
             >
               <LayoutGrid className="w-4 h-4" />
             </button>
@@ -253,7 +304,6 @@ export function TicketList({
                     <TicketListItem
                       ticket={ticket}
                       isActive={activeTicketId === ticket.id}
-                      index={virtualRow.index}
                       onClick={handleTicketClick}
                     />
                   </div>
@@ -280,14 +330,14 @@ export function TicketList({
                   </span>
                 </div>
                 <div className="flex flex-col gap-2 overflow-y-auto pr-1 pb-1 flex-1">
-                  {ticketsByStatus[status]?.map((ticket, index) => (
+                  {ticketsByStatus[status]?.map((ticket) => (
                     <TicketKanbanCard
                       key={ticket.id}
                       ticket={ticket}
                       isActive={activeTicketId === ticket.id}
-                      index={index}
                       onClick={handleTicketClick}
                       onDragStart={handleDragStart}
+                      onStatusChange={(ticketId, status) => updateTicket.mutate({ id: ticketId, data: { status } })}
                     />
                   ))}
                 </div>

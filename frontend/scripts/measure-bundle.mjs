@@ -147,7 +147,7 @@ const currentMetrics = {
 };
 
 console.log("==================================================================");
-console.log("SUPPORTPILOT BUNDLE SIZE MEASUREMENT REPORT");
+console.log("KOVA BUNDLE SIZE MEASUREMENT REPORT");
 console.log("==================================================================");
 console.log(`Timestamp: ${currentMetrics.timestamp}`);
 console.log(`Total Static JS Chunks: ${currentMetrics.totalStatic.totalFiles} files`);

@@ -5,8 +5,11 @@ export class NotificationController {
   async getInbox(req: Request, res: Response, next: NextFunction) {
     try {
       const userId = req.user!.sub;
-      const { page = 1, limit = 20 } = req.query;
-      const skip = (Number(page) - 1) * Number(limit);
+      const rawPage = Number(req.query.page);
+      const rawLimit = Number(req.query.limit);
+      const page = Number.isFinite(rawPage) && rawPage >= 1 ? Math.floor(rawPage) : 1;
+      const limit = Number.isFinite(rawLimit) && rawLimit >= 1 ? Math.min(Math.floor(rawLimit), 100) : 20;
+      const skip = (page - 1) * limit;
 
       const [data, total] = await Promise.all([
         prisma.notification.findMany({
@@ -16,12 +19,12 @@ export class NotificationController {
           },
           orderBy: { createdAt: 'desc' },
           skip,
-          take: Number(limit)
+          take: limit
         }),
         prisma.notification.count({ where: { recipientId: userId } })
       ]);
 
-      res.status(200).json({ data, meta: { total, page: Number(page) } });
+      res.status(200).json({ data, meta: { total, page, limit } });
     } catch (e) {
       next(e);
     }

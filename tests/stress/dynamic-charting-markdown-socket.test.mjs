@@ -283,7 +283,7 @@ describe('Milestone 1 Challenger 2: Markdown Streaming Stress & Token Bursts', (
     const adversarialPayloads = [
       { name: 'unclosed bold', text: '**Unclosed bold header' },
       { name: 'unclosed code fence', text: '```typescript\nfunction broken() {\n  return 42;' },
-      { name: 'unclosed link', text: 'Visit our portal at [Help Docs](https://supportpilot.io' },
+      { name: 'unclosed link', text: 'Visit our portal at [Help Docs](https://kova.io' },
       { name: 'unclosed italic', text: '*Single asterisk italics that never closes' },
       { name: 'unclosed strikethrough', text: '~~Deprecated feature text' },
       { name: 'broken markdown table', text: '| Col 1 | Col 2 |\n|---|---|\n| partial' },
@@ -305,7 +305,7 @@ describe('Milestone 1 Challenger 2: Markdown Streaming Stress & Token Bursts', (
 
   it('FEAT-OPT-03 [Large Payload Burst]: Efficiently renders 10,000-token payload under 250ms', () => {
     const { MarkdownCore } = loadTranspiledModule('src/components/ui/markdown-core.tsx');
-    const largeContent = Array.from({ length: 500 }, (_, i) => `Paragraph ${i}: SupportPilot AI resolves **tickets** with automated confidence. \`code_snippet_${i}\``).join('\n\n');
+    const largeContent = Array.from({ length: 500 }, (_, i) => `Paragraph ${i}: Kova AI resolves **tickets** with automated confidence. \`code_snippet_${i}\``).join('\n\n');
 
     const startTime = performance.now();
     const html = ReactDOMServer.renderToString(React.createElement(MarkdownCore, { content: largeContent }));

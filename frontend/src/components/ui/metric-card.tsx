@@ -27,7 +27,13 @@ export function MetricCard({
   return (
     <Card
       interactive={interactive}
-      className={cn("overflow-hidden hover:-translate-y-0.5 hover:shadow-elevated transition-all duration-200", className)}
+      className={cn(
+        "overflow-hidden",
+        interactive
+          ? "transition-all duration-150 hover:-translate-y-px hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+          : "transition-shadow duration-150 hover:shadow-md",
+        className
+      )}
       {...props}
     >
       <CardContent className="p-5 flex flex-col justify-between h-full gap-4">

@@ -58,12 +58,12 @@ describe('Tier 2: Authentication & Security Boundary Cases', () => {
       url: '/api/v1/settings/app.name',
       headers: adminAuth.authHeader,
       body: {
-        value: 'SupportPilot Verified Enterprise'
+        value: 'Kova Verified Enterprise'
       }
     });
 
     assert.equal(res.statusCode, 200, 'Administrator must be permitted with HTTP 200');
-    assert.equal(res.body.data.configValue, 'SupportPilot Verified Enterprise');
+    assert.equal(res.body.data.configValue, 'Kova Verified Enterprise');
   });
 
   it('Boundary: Non-existent user login rejected (HTTP 401)', async () => {

@@ -30,34 +30,34 @@ export const ChatMessageItem = React.memo(function ChatMessageItem({
     <div className={`group flex ${isMe ? "justify-end" : "justify-start"}`}>
       {/* Left Actions (if Me) */}
       {isMe && (
-        <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity mr-2">
+        <div className="flex items-center gap-1 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity mr-2">
           <Button
             variant="ghost"
             size="icon"
-            className="h-6 w-6 text-foreground-muted hover:text-foreground"
+            className="min-h-[44px] min-w-[44px] h-9 w-9 md:h-6 md:w-6 p-1.5 text-foreground-muted hover:text-foreground"
             onClick={() => onCopy(msg.content)}
             title="Copy message"
           >
-            <Copy className="h-3 w-3" />
+            <Copy className="h-3.5 w-3.5 md:h-3 md:w-3" />
           </Button>
           <Button
             variant="ghost"
             size="icon"
-            className="h-6 w-6 text-foreground-muted hover:text-foreground"
+            className="min-h-[44px] min-w-[44px] h-9 w-9 md:h-6 md:w-6 p-1.5 text-foreground-muted hover:text-foreground"
             onClick={() => onQuote(msg.content)}
             title="Quote in composer"
           >
-            <Quote className="h-3 w-3" />
+            <Quote className="h-3.5 w-3.5 md:h-3 md:w-3" />
           </Button>
           {isFailed && (
             <Button
               variant="ghost"
               size="icon"
-              className="h-6 w-6 text-critical hover:text-critical"
+              className="min-h-[44px] min-w-[44px] h-9 w-9 md:h-6 md:w-6 p-1.5 text-critical hover:text-critical"
               onClick={() => onRetry?.(msg)}
               title="Retry sending"
             >
-              <RotateCcw className="h-3 w-3" />
+              <RotateCcw className="h-3.5 w-3.5 md:h-3 md:w-3" />
             </Button>
           )}
         </div>
@@ -95,31 +95,31 @@ export const ChatMessageItem = React.memo(function ChatMessageItem({
 
       {/* Right Actions (if NOT Me) */}
       {!isMe && (
-        <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity ml-2">
+        <div className="flex items-center gap-1 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity ml-2">
           <Button
             variant="ghost"
             size="icon"
-            className="h-6 w-6 text-foreground-muted hover:text-foreground"
+            className="min-h-[44px] min-w-[44px] h-9 w-9 md:h-6 md:w-6 p-1.5 text-foreground-muted hover:text-foreground"
             onClick={() => onCopy(msg.content)}
             title="Copy message"
           >
-            <Copy className="h-3 w-3" />
+            <Copy className="h-3.5 w-3.5 md:h-3 md:w-3" />
           </Button>
           <Button
             variant="ghost"
             size="icon"
-            className="h-6 w-6 text-foreground-muted hover:text-foreground"
+            className="min-h-[44px] min-w-[44px] h-9 w-9 md:h-6 md:w-6 p-1.5 text-foreground-muted hover:text-foreground"
             onClick={() => onReply(msg.content)}
             title="Reply with quote"
           >
-            <Reply className="h-3 w-3" />
+            <Reply className="h-3.5 w-3.5 md:h-3 md:w-3" />
           </Button>
           <Button
             variant="ghost"
             size="icon"
-            className="h-6 w-6 text-foreground-muted hover:text-foreground"
+            className="min-h-[44px] min-w-[44px] h-9 w-9 md:h-6 md:w-6 p-1.5 text-foreground-muted hover:text-foreground"
           >
-            <Forward className="h-3 w-3" />
+            <Forward className="h-3.5 w-3.5 md:h-3 md:w-3" />
           </Button>
         </div>
       )}

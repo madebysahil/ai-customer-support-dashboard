@@ -160,7 +160,7 @@ export function createInitialData() {
   const systemSettings = [
     {
       configKey: 'app.name',
-      configValue: 'SupportPilot Enterprise',
+      configValue: 'Kova Enterprise',
       description: 'Application branding title',
       isSensitive: false,
       updatedById: TEST_IDS.adminUser,

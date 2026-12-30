@@ -33,7 +33,7 @@ describe('Tier 1: Authentication & Access Control Features', () => {
 
     const authLayout = readFrontendFile('src/app/(auth)/layout.tsx');
     assert.ok(authLayout, 'Auth layout must exist');
-    assert.ok(authLayout.includes('SupportPilot') || authLayout.includes('AI Customer Support'), 'Auth layout must render platform branding');
+    assert.ok(authLayout.includes('Kova') || authLayout.includes('AI Customer Support'), 'Auth layout must render platform branding');
   });
 
   it('FEAT-AUTH-03: Password visibility toggle element exists', () => {

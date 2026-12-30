@@ -25,6 +25,7 @@ export class ChatService {
     }
     // Omit resolved chats from default active view
     where.status = { not: 'RESOLVED' };
+    where.closedAt = null;
 
     const [data, total] = await Promise.all([
       chatRepository.findMany({

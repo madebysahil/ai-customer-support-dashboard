@@ -2,7 +2,6 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Search, Plus, UploadCloud, FileText, CheckCircle2, AlertCircle, Loader2 } from "lucide-react"
@@ -36,7 +35,7 @@ export default function KnowledgeBasePage() {
   };
 
   return (
-    <div className="flex flex-col gap-6 max-w-[1200px] mx-auto w-full p-4 md:p-6 pb-20 md:pb-6">
+    <div className="flex flex-col gap-6 max-w-[1200px] mx-auto w-full p-4 md:p-6">
       {/* Header */}
       <div className="flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
         <div>
@@ -93,8 +92,8 @@ export default function KnowledgeBasePage() {
             <p className="text-xs">Upload a PDF or create an article to empower the AI Copilot.</p>
           </div>
         ) : (
-          data?.documents.map((doc, index) => (
-            <Link key={doc.id} href={`/knowledge/${doc.id}`} className="block h-full group animate-slide-up" style={{ animationDelay: `${index < 20 ? index * 50 : 0}ms`, animationFillMode: 'backwards' }}>
+          data?.documents.map((doc) => (
+            <Link key={doc.id} href={`/knowledge/${doc.id}`} className="block h-full group">
               <div className="h-full border border-border-subtle rounded-md p-4 bg-surface hover:border-primary/50 hover:bg-background-subtle transition-colors flex flex-col relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-1 h-full bg-primary opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="flex justify-between items-start gap-4 mb-3">

@@ -29,10 +29,10 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="flex flex-col gap-6 max-w-[1200px] w-full mx-auto p-4 md:p-6 pb-20 md:pb-6">
+    <div className="flex flex-col gap-6 max-w-[1200px] w-full mx-auto p-4 md:p-6">
       <div className="flex items-center gap-6 border-b border-border-subtle pb-6">
         <Avatar className="h-20 w-20 border border-border-subtle shadow-sm bg-surface">
-          <AvatarImage src={profile?.avatarUrl || "https://github.com/shadcn.png"} alt={profile?.fullName || "User"} />
+          {profile?.avatarUrl && <AvatarImage src={profile.avatarUrl} alt={profile?.fullName || "User"} />}
           <AvatarFallback className="text-xl bg-background-subtle text-foreground-muted">{initials}</AvatarFallback>
         </Avatar>
         <div className="space-y-1">
@@ -63,7 +63,7 @@ export default function ProfilePage() {
               </div>
               <div className="space-y-1">
                 <p className="text-xs font-semibold text-foreground-muted uppercase tracking-wider">Email Address</p>
-                <p className="text-sm font-medium text-foreground">{profile?.email || 'admin@supportpilot.com'}</p>
+                <p className="text-sm font-medium text-foreground">{profile?.email || 'admin@kova.io'}</p>
               </div>
             </div>
           </div>

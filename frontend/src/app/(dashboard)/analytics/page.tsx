@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useAiMetrics } from "@/hooks/useAnalytics"
-import { Loader2, Bot, ShieldAlert, Sparkles } from "lucide-react"
+import { Bot, ShieldAlert, Sparkles } from "lucide-react"
 import { MetricCard } from "@/components/ui/metric-card"
 import { DynamicTokenUsageChart, DynamicEscalationDistributionChart } from "@/components/charts"
 
@@ -14,7 +14,7 @@ export default function AnalyticsDashboardPage() {
   const isCritical = metrics?.thresholdAlerts?.escalationCritical;
 
   return (
-    <div className="flex flex-col gap-6 w-full max-w-[1200px] mx-auto p-4 md:p-6 pb-20 md:pb-6">
+    <div className="flex flex-col gap-6 w-full max-w-[1200px] mx-auto p-4 md:p-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-semibold text-foreground">Analytics Overview</h1>
@@ -63,7 +63,7 @@ export default function AnalyticsDashboardPage() {
         <div className="bg-surface border border-border-subtle rounded-md flex flex-col overflow-hidden">
           <div className="p-4 border-b border-border-subtle bg-background-subtle">
             <h3 className="text-sm font-semibold text-foreground">AI Token Usage (Tokens / Day)</h3>
-            <p className="text-xs text-foreground-muted">Volume of tokens consumed via Gemini API</p>
+            <p className="text-xs text-foreground-muted">Volume of tokens consumed via the configured LLM provider</p>
           </div>
           <DynamicTokenUsageChart data={metrics?.timeSeries || []} height={300} />
         </div>

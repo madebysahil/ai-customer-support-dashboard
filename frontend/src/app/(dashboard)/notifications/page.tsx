@@ -1,6 +1,5 @@
 "use client"
 
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Bell, CheckCheck, Loader2 } from "lucide-react"
 import { EmptyState } from "@/components/ui/empty-state"
@@ -16,7 +15,7 @@ export default function NotificationsPage() {
   const unreadCount = notifications.filter((n: any) => !n.isRead).length;
 
   return (
-    <div className="flex flex-col gap-6 max-w-[1200px] mx-auto w-full p-4 md:p-6 pb-20 md:pb-6">
+    <div className="flex flex-col gap-6 max-w-[1200px] mx-auto w-full p-4 md:p-6">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-semibold text-foreground">Notifications</h1>

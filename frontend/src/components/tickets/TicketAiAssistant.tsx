@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect, memo } from "react"
 import { useTicket } from "@/hooks/useTickets"
 import { Button } from "@/components/ui/button"
-import { Sparkles, Loader2, StopCircle, CornerDownLeft, RefreshCcw, FileText, Type, Shield, Bot, Send } from "lucide-react"
+import { Sparkles, Loader2, StopCircle, CornerDownLeft, FileText, Type, Shield, Bot, Send } from "lucide-react"
 import { MarkdownRenderer } from "@/components/ui/markdown-renderer"
 import { getAccessToken } from "@/lib/api"
 

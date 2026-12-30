@@ -1,5 +1,5 @@
 import "@/app/globals.css"
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Inter } from "next/font/google"
 import { ThemeProvider } from "@/components/layout/ThemeProvider"
 import { AuthProvider } from "@/contexts/AuthContext"
@@ -12,9 +12,18 @@ const inter = Inter({
   display: "swap",
 })
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+}
+
 export const metadata: Metadata = {
-  title: "AI Customer Support Dashboard",
-  description: "Enterprise SaaS platform for AI-powered customer support.",
+  title: "Kova | AI Customer Support Dashboard",
+  description: "Full-stack platform for AI-assisted customer support.",
+  icons: {
+    icon: "/favicon.svg",
+  },
 }
 
 export default function RootLayout({

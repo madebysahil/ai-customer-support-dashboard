@@ -7,8 +7,10 @@ export class KnowledgeController {
       const query = (req.query.q as string) || '';
       const category = req.query.category as string;
       const status = req.query.status as any;
-      const skip = parseInt(req.query.skip as string) || 0;
-      const take = parseInt(req.query.take as string) || 20;
+      const rawSkip = parseInt(req.query.skip as string, 10);
+      const rawTake = parseInt(req.query.take as string, 10);
+      const skip = Number.isFinite(rawSkip) && rawSkip >= 0 ? rawSkip : 0;
+      const take = Number.isFinite(rawTake) && rawTake >= 1 ? Math.min(rawTake, 100) : 20;
 
       const result = await knowledgeService.listDocuments(query, category, status, skip, take);
       res.json(result);

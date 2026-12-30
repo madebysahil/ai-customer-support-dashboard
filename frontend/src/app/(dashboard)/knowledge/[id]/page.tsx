@@ -2,7 +2,6 @@
 
 import { useParams, useRouter } from "next/navigation"
 import Link from "next/link"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { ArrowLeft, RefreshCw, Trash2, Database, KeySquare, CheckCircle2 } from "lucide-react"
 import { useKnowledgeDoc } from "@/hooks/useKnowledge"
@@ -31,7 +30,7 @@ export default function DocumentDetailsPage() {
 
   if (isLoading) {
     return (
-      <div className="flex flex-col gap-6 max-w-[1200px] mx-auto w-full p-4 md:p-6 pb-20 md:pb-6">
+      <div className="flex flex-col gap-6 max-w-[1200px] mx-auto w-full p-4 md:p-6">
         <div className="flex items-center gap-4 border-b border-border-subtle pb-4">
           <Skeleton className="h-8 w-8 rounded-md" />
           <div className="flex-1">
@@ -63,7 +62,7 @@ export default function DocumentDetailsPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6 max-w-[1200px] mx-auto w-full p-4 md:p-6 pb-20 md:pb-6">
+    <div className="flex flex-col gap-6 max-w-[1200px] mx-auto w-full p-4 md:p-6">
       <div className="flex items-center gap-4 border-b border-border-subtle pb-4">
         <Button variant="ghost" size="icon" asChild className="shrink-0 h-8 w-8 text-foreground-muted hover:text-foreground">
           <Link href="/knowledge"><ArrowLeft className="h-4 w-4" /></Link>

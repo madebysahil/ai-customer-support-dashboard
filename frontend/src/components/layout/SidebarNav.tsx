@@ -13,20 +13,24 @@ import {
   Settings,
   Bell,
   Sparkles,
+  UserCog,
   ChevronLeft,
-  ChevronRight,
-  Monitor
+  ChevronRight
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { KovaLogo } from "@/components/ui/KovaLogo"
+import { useAuth } from "@/contexts/AuthContext"
 
 interface SidebarNavProps extends React.HTMLAttributes<HTMLElement> {}
 
 export function SidebarNav({ className, ...props }: SidebarNavProps) {
   const pathname = usePathname()
+  const { user } = useAuth()
   const [isCollapsed, setIsCollapsed] = React.useState(false)
   const [mounted, setMounted] = React.useState(false)
+  const isAdmin = user?.role === "ADMINISTRATOR"
 
   React.useEffect(() => {
     setMounted(true)
@@ -47,7 +51,7 @@ export function SidebarNav({ className, ...props }: SidebarNavProps) {
   ]
 
   const conversationsItems = [
-    { title: "Inbox", href: "/chats", icon: MessageSquare, badge: 2 },
+    { title: "Inbox", href: "/chats", icon: MessageSquare },
     { title: "AI Assistant", href: "/ai", icon: Sparkles },
   ]
   
@@ -59,6 +63,10 @@ export function SidebarNav({ className, ...props }: SidebarNavProps) {
 
   const insightsItems = [
     { title: "Analytics", href: "/analytics", icon: BarChart3 },
+  ]
+
+  const adminItems = [
+    { title: "Team", href: "/users", icon: UserCog },
   ]
 
   const bottomItems = [
@@ -90,11 +98,6 @@ export function SidebarNav({ className, ...props }: SidebarNavProps) {
               >
                 <item.icon className={cn("h-[18px] w-[18px] shrink-0", !isCollapsed && "mr-3", isActive ? "text-primary" : "text-foreground-muted")} />
                 {!isCollapsed && <span className="truncate">{item.title}</span>}
-                {!isCollapsed && item.badge && (
-                  <span className="ml-auto flex h-5 w-5 items-center justify-center rounded-full bg-primary/10 text-[10px] font-medium text-primary tabular-nums">
-                    {item.badge}
-                  </span>
-                )}
               </span>
             </Link>
           )
@@ -108,9 +111,7 @@ export function SidebarNav({ className, ...props }: SidebarNavProps) {
     return (
       <nav className={cn("flex flex-col h-full border-r bg-surface w-[240px]", className)} {...props}>
         <div className="mb-6 mt-4 px-6 flex items-center gap-3 h-8">
-          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-foreground text-background">
-            <span className="font-bold">S</span>
-          </div>
+          <KovaLogo size={24} />
         </div>
       </nav>
     )
@@ -120,10 +121,8 @@ export function SidebarNav({ className, ...props }: SidebarNavProps) {
     <nav className={cn("flex flex-col h-full border-r bg-surface transition-all duration-300", isCollapsed ? "w-[80px]" : "w-[240px]", className)} {...props}>
       <div className="mb-6 mt-4 px-5 flex items-center justify-between h-8">
         <div className={cn("flex items-center gap-3 overflow-hidden", isCollapsed && "justify-center w-full")}>
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-foreground text-background shadow-sm">
-            <span className="font-bold text-lg">S</span>
-          </div>
-          {!isCollapsed && <h2 className="text-base font-semibold tracking-tight text-foreground truncate">SupportPilot</h2>}
+          <KovaLogo size={24} />
+          {!isCollapsed && <h2 className="text-base font-semibold tracking-tight text-foreground truncate">Kova</h2>}
         </div>
       </div>
       
@@ -132,6 +131,7 @@ export function SidebarNav({ className, ...props }: SidebarNavProps) {
         <NavGroup title="Conversations" items={conversationsItems} />
         <NavGroup title="Support" items={supportItems} />
         <NavGroup title="Insights" items={insightsItems} />
+        {isAdmin && <NavGroup title="Admin" items={adminItems} />}
       </div>
 
       <div className="mt-auto pt-4 pb-4">

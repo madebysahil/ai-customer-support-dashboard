@@ -12,14 +12,14 @@ describe('Tier 2: Layout & Viewport Boundary Cases', () => {
     assert.ok(layout.includes('hidden md:block') || layout.includes('md:flex'), 'SidebarNav must be hidden on mobile screens');
   });
 
-  it('Boundary: Mobile viewports require clearance (pb-20 or pb-14) to prevent composer occlusion', () => {
+  it('Boundary: Mobile viewports require clearance to prevent composer occlusion', () => {
     const layout = readFrontendFile('src/app/(dashboard)/layout.tsx');
     const dashboard = readFrontendFile('src/app/(dashboard)/dashboard/page.tsx');
     const customers = readFrontendFile('src/app/(dashboard)/customers/page.tsx');
 
-    assert.ok(layout.includes('pb-14') || layout.includes('pb-20'), 'Dashboard layout main container must define bottom padding clearance');
-    assert.ok(dashboard.includes('pb-20') || dashboard.includes('pb-14'), 'Dashboard page must include bottom padding clearance');
-    assert.ok(customers.includes('pb-20') || customers.includes('pb-14'), 'Customers page must include bottom padding clearance');
+    assert.ok(layout.includes('pb-[calc(3.5rem') || layout.includes('pb-14') || layout.includes('pb-20'), 'Dashboard layout main container must define bottom padding clearance');
+    assert.ok(dashboard.includes('p-4') && dashboard.includes('md:p-6'), 'Dashboard page must include responsive padding');
+    assert.ok(customers.includes('p-4') && customers.includes('md:p-6'), 'Customers page must include responsive padding');
   });
 
   it('Boundary: Ultrawide viewports (>1440px) enforce max-w-[1200px] and mx-auto bounds', () => {

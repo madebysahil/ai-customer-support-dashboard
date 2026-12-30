@@ -1,8 +1,8 @@
-import React, { useState, useRef, useEffect, memo } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { MarkdownRenderer } from "@/components/ui/markdown-renderer";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Send, Square, RefreshCcw, Sparkles, Copy, Download, Edit2, Check, X, FileText, Paperclip } from "lucide-react";
+import { Send, Square, RefreshCcw, Sparkles, Copy, Download, Edit2, X, FileText, Paperclip } from "lucide-react";
 import { AiMessage } from "@/services/aiStorage.service";
 import { ResponseDetails } from "./ResponseDetails";
 
@@ -77,7 +77,7 @@ export function ChatWorkspace({ messages, isStreaming, onSendMessage, onStop, on
     <div className="flex flex-col h-full bg-background overflow-hidden">
       <div className="flex-1 overflow-y-auto p-4 space-y-6">
         {messages.length === 0 ? (
-          <div className="flex flex-col items-center justify-center h-full text-center space-y-4 animate-in fade-in zoom-in duration-500">
+          <div className="flex flex-col items-center justify-center h-full text-center space-y-4 animate-in fade-in duration-150">
             <div className="h-16 w-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-4">
               <Sparkles className="h-8 w-8 text-primary" />
             </div>
@@ -105,15 +105,15 @@ export function ChatWorkspace({ messages, isStreaming, onSendMessage, onStop, on
                       <MarkdownRenderer content={msg.content} isStreaming={isStreaming && i === messages.length - 1} />
                     </div>
                     {!isStreaming && (
-                      <div className="absolute -bottom-8 right-0 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <Button variant="outline" size="icon" className="h-6 w-6 rounded-md bg-background" onClick={() => handleCopy(msg.content)} title="Copy text">
-                          <Copy className="h-3 w-3" />
+                      <div className="absolute -bottom-10 md:-bottom-8 right-0 flex gap-1 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
+                        <Button variant="outline" size="icon" className="min-h-[44px] min-w-[44px] h-9 w-9 md:h-6 md:w-6 p-1.5 rounded-md bg-background" onClick={() => handleCopy(msg.content)} title="Copy text">
+                          <Copy className="h-3.5 w-3.5 md:h-3 md:w-3" />
                         </Button>
-                        <Button variant="outline" size="icon" className="h-6 w-6 rounded-md bg-background" onClick={() => handleExport(msg.content, 'md')} title="Export Markdown">
-                          <Download className="h-3 w-3" />
+                        <Button variant="outline" size="icon" className="min-h-[44px] min-w-[44px] h-9 w-9 md:h-6 md:w-6 p-1.5 rounded-md bg-background" onClick={() => handleExport(msg.content, 'md')} title="Export Markdown">
+                          <Download className="h-3.5 w-3.5 md:h-3 md:w-3" />
                         </Button>
-                        <Button variant="outline" size="icon" className="h-6 w-6 rounded-md bg-background" onClick={() => onSendMessage("Please continue")} title="Continue Generation">
-                          <RefreshCcw className="h-3 w-3" />
+                        <Button variant="outline" size="icon" className="min-h-[44px] min-w-[44px] h-9 w-9 md:h-6 md:w-6 p-1.5 rounded-md bg-background" onClick={() => onSendMessage("Please continue")} title="Continue Generation">
+                          <RefreshCcw className="h-3.5 w-3.5 md:h-3 md:w-3" />
                         </Button>
                       </div>
                     )}
@@ -136,8 +136,8 @@ export function ChatWorkspace({ messages, isStreaming, onSendMessage, onStop, on
                       <>
                         {msg.content}
                         {!isStreaming && onEditMessage && (
-                          <Button variant="ghost" size="icon" className="absolute -top-2 -right-2 h-6 w-6 opacity-0 group-hover:opacity-100 bg-primary/20 text-primary-foreground hover:bg-primary/40 rounded-full" onClick={() => handleStartEdit(msg.id, msg.content)}>
-                            <Edit2 className="h-3 w-3" />
+                          <Button variant="ghost" size="icon" className="absolute -top-2 -right-2 min-h-[44px] min-w-[44px] h-9 w-9 md:h-6 md:w-6 opacity-100 md:opacity-0 md:group-hover:opacity-100 bg-primary/20 text-primary-foreground hover:bg-primary/40 rounded-full" onClick={() => handleStartEdit(msg.id, msg.content)}>
+                            <Edit2 className="h-3.5 w-3.5 md:h-3 md:w-3" />
                           </Button>
                         )}
                       </>
@@ -173,7 +173,7 @@ export function ChatWorkspace({ messages, isStreaming, onSendMessage, onStop, on
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Ask the Copilot anything..."
-            className="min-h-[60px] max-h-[200px] w-full resize-none border-0 focus-visible:ring-0 rounded-none bg-transparent p-4 pb-12"
+            className="min-h-[60px] max-h-[200px] w-full resize-none border-0 focus-visible:ring-0 rounded-none bg-transparent p-4 pb-14 md:pb-12"
           />
           {attachedDocs.length > 0 && (
             <div className="absolute top-2 left-4 flex gap-2">
@@ -188,7 +188,7 @@ export function ChatWorkspace({ messages, isStreaming, onSendMessage, onStop, on
           )}
           <div className="absolute bottom-3 left-3 right-3 flex justify-between items-center">
             <div className="flex items-center gap-2">
-              <Button size="icon" variant="ghost" className="h-8 w-8 text-muted-foreground hover:text-foreground rounded-lg" title="Attach Context" onClick={() => setAttachedDocs(prev => [...prev, 'Knowledge Doc ' + (prev.length + 1)])}>
+              <Button size="icon" variant="ghost" className="min-h-[44px] min-w-[44px] h-10 w-10 md:h-8 md:w-8 text-muted-foreground hover:text-foreground rounded-lg flex items-center justify-center" title="Attach Context" onClick={() => setAttachedDocs(prev => [...prev, 'Knowledge Doc ' + (prev.length + 1)])}>
                 <Paperclip className="h-4 w-4" />
               </Button>
               <div className="text-xs text-muted-foreground hidden sm:flex items-center gap-1">
@@ -197,17 +197,17 @@ export function ChatWorkspace({ messages, isStreaming, onSendMessage, onStop, on
             </div>
             <div className="flex gap-2">
               {isStreaming ? (
-                <Button size="icon" variant="destructive" onClick={onStop} className="h-8 w-8 rounded-lg shadow-sm">
+                <Button size="icon" variant="destructive" onClick={onStop} className="min-h-[44px] min-w-[44px] h-10 w-10 md:h-8 md:w-8 rounded-lg shadow-sm flex items-center justify-center">
                   <Square className="h-4 w-4 fill-current" />
                 </Button>
               ) : (
                 <>
                   {messages.length > 0 && messages[messages.length-1].role === 'model' && (
-                    <Button size="icon" variant="outline" onClick={onRegenerate} className="h-8 w-8 rounded-lg">
+                    <Button size="icon" variant="outline" onClick={onRegenerate} className="min-h-[44px] min-w-[44px] h-10 w-10 md:h-8 md:w-8 rounded-lg flex items-center justify-center">
                       <RefreshCcw className="h-3.5 w-3.5" />
                     </Button>
                   )}
-                  <Button size="icon" onClick={handleSend} disabled={!input.trim()} className="h-8 w-8 rounded-lg shadow-sm">
+                  <Button size="icon" onClick={handleSend} disabled={!input.trim()} className="min-h-[44px] min-w-[44px] h-10 w-10 md:h-8 md:w-8 rounded-lg shadow-sm flex items-center justify-center">
                     <Send className="h-4 w-4" />
                   </Button>
                 </>

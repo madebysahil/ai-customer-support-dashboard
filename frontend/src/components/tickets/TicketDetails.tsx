@@ -64,22 +64,22 @@ export const TicketCommentComposer = React.memo(function TicketCommentComposer({
             type="button"
             variant="ghost"
             size="sm"
-            className={`h-7 text-[11px] ${
+            className={`min-h-[44px] px-3 text-xs md:min-h-0 md:h-7 md:text-[11px] ${
               isInternal
                 ? "text-warning-muted hover:bg-warning/10 hover:text-warning"
                 : "text-foreground-muted hover:text-foreground"
             }`}
             onClick={() => setIsInternal(!isInternal)}
           >
-            <Lock className="mr-1.5 h-3 w-3" /> {isInternal ? "Switch to Public Reply" : "Make Internal"}
+            <Lock className="mr-1.5 h-3.5 w-3.5 md:h-3 md:w-3" /> {isInternal ? "Switch to Public Reply" : "Make Internal"}
           </Button>
           <Button
             type="submit"
             size="sm"
-            className={`h-7 text-[11px] ${isInternal ? "bg-warning text-warning-foreground hover:bg-warning/90" : ""}`}
+            className={`min-h-[44px] px-3 text-xs md:min-h-0 md:h-7 md:text-[11px] ${isInternal ? "bg-warning text-warning-foreground hover:bg-warning/90" : ""}`}
             disabled={!comment.trim() || addComment.isPending}
           >
-            {addComment.isPending ? <Loader2 className="h-3 w-3 animate-spin mr-1.5" /> : <Send className="h-3 w-3 mr-1.5" />}
+            {addComment.isPending ? <Loader2 className="h-3.5 w-3.5 md:h-3 md:w-3 animate-spin mr-1.5" /> : <Send className="h-3.5 w-3.5 md:h-3 md:w-3 mr-1.5" />}
             {isInternal ? "Add Note" : "Send Reply"}
           </Button>
         </div>
@@ -127,7 +127,7 @@ export function TicketDetails({ activeTicketId }: { activeTicketId: string | nul
       {/* Header */}
       <div className="p-5 border-b bg-background z-10 shadow-sm flex flex-col gap-4">
         <div className="flex items-center gap-2 md:hidden">
-          <Button variant="ghost" size="sm" className="h-8 px-2 -ml-2" onClick={() => window.history.back()}>
+          <Button variant="ghost" size="sm" className="min-h-[44px] min-w-[44px] h-11 px-3 -ml-2" onClick={() => window.history.back()}>
             <CornerDownLeft className="w-4 h-4 mr-1 transform rotate-90" /> Back to Inbox
           </Button>
         </div>

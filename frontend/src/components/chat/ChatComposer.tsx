@@ -85,7 +85,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
             onKeyDown={handleKeyDown}
             disabled={disabled}
             placeholder="Type your message... (Shift+Enter for new line)"
-            className="min-h-[60px] max-h-[200px] w-full resize-none border-0 focus-visible:ring-0 rounded-none bg-transparent p-3 pb-12 text-[13px]"
+            className="min-h-[60px] max-h-[200px] w-full resize-none border-0 focus-visible:ring-0 rounded-none bg-transparent p-3 pb-14 md:pb-12 text-[13px]"
           />
           <div className="absolute bottom-2 left-2 right-2 flex justify-between items-center">
             <div className="flex gap-1">
@@ -93,17 +93,17 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="h-7 w-7 text-foreground-muted hover:text-foreground rounded-md opacity-50 cursor-not-allowed"
+                className="min-h-[44px] min-w-[44px] h-10 w-10 md:h-7 md:w-7 text-foreground-muted hover:text-foreground rounded-md opacity-50 cursor-not-allowed"
               >
-                <Paperclip className="h-3.5 w-3.5" />
+                <Paperclip className="h-4 w-4 md:h-3.5 md:w-3.5" />
               </Button>
               <Button
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="h-7 w-7 text-foreground-muted hover:text-foreground rounded-md"
+                className="min-h-[44px] min-w-[44px] h-10 w-10 md:h-7 md:w-7 text-foreground-muted hover:text-foreground rounded-md"
               >
-                <Smile className="h-3.5 w-3.5" />
+                <Smile className="h-4 w-4 md:h-3.5 md:w-3.5" />
               </Button>
             </div>
 
@@ -111,10 +111,10 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(
               type="button"
               onClick={handleSend}
               size="icon"
-              className="rounded-md h-7 w-7 transition-all active:scale-95"
+              className="rounded-md min-h-[44px] min-w-[44px] h-10 w-10 md:h-7 md:w-7 transition-all active:scale-95 flex items-center justify-center"
               disabled={!input.trim() || disabled}
             >
-              <Send className="h-3.5 w-3.5" />
+              <Send className="h-4 w-4 md:h-3.5 md:w-3.5" />
             </Button>
           </div>
         </div>
